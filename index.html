@@ -4,245 +4,840 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Polina Burushina — Product Designer</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%237AA2F7%27/%3E%3C/svg%3E">
+<meta name="description" content="Polina Burushina, senior product designer near Paris.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%23FF00FF%27/%3E%3C/svg%3E">
 
 <!--
-  Главная страница burushina.xyz.
-  Текст 1:1 как в оригинале, без шапок и заголовков —
-  одним блоком, разделённым пустыми строками между абзацами.
-  Синие фрагменты — ссылки.
-  
-  Типографика — наша система:
-  • размер всего блока 40/44 (pull-quote-уровень)
-  • letter-spacing 0
-  • цвет ссылок --accent (#2622EE)
-  • отступы кратны 10
+  burushina — структура samir.wtf:
+    шапка (аватар, имя, одна строка) → About (короткие строчки) →
+    Projects (ярлык · название · абзац · «Video 01: …» текстом · лента превью) →
+    Side Projects → Features.
+  Дизайн свой: градиент гато, 16 цветов HTML, шкала 34/22/18/14.
+  Медиа — точные имена из images/case-N/.
+  Аватар: положи images/avatar.jpg — подхватится сам, иначе стоит пиксельный кот.
 -->
 
 <style>
+
   :root {
-    --bg:      #FFFFFF;
     --fg:      #0A0A0A;
-    --accent:  #7AA2F7;
-
-    --space-1:  10px;
-    --space-2:  20px;
-    --space-3:  30px;
-    --space-4:  50px;
-    --space-5:  80px;
-    --space-6: 120px;
-    --space-7: 200px;
-    --max-w:    1600px;
-    --gutter:   20px;
-    --measure:  810px;   /* мера строки для 30px (≈540×30/20) */
-
+    --muted:   rgba(10,10,10,.62);
+    --web-blue:    #0000EE;
+    --web-visited: #551A8B;
+    --gray:    #808080;
+    --s1: 10px; --s2: 20px; --s3: 30px; --s4: 50px; --s5: 80px; --s6: 120px;
+    --measure: 960px;
+    --gutter: 20px;
     --sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-
-    --dur-fast:   150ms;
-    --ease-inout: cubic-bezier(.4, 0, .2, 1);
+    --dur: 150ms;
+    --ease: cubic-bezier(.4,0,.2,1);
+    --tile-h: 220px;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-
+  body { overflow-x: clip; }
   body {
-    background: var(--bg);
+    background: #fff;
     color: var(--fg);
     font-family: var(--sans);
     -webkit-font-smoothing: antialiased;
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 10 10"><path d="M1 0h1v1h1v1h1v1h1v1h1v1h1v1h1v1H5v1H4v1H3v1H2V9H1z" fill="white"/><path d="M2 1h1v1h1v1h1v1h1v1h1v1H5v1H4v1H3V7H2z" fill="black"/></svg>') 1 1, auto;
+  }
+  a, button, summary, .tile {
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 10 10"><path d="M1 0h1v1h1v1h1v1h1v1h1v1h1v1h1v1H5v1H4v1H3v1H2V9H1z" fill="white"/><path d="M2 1h1v1h1v1h1v1h1v1h1v1H5v1H4v1H3V7H2z" fill="%230000EE"/></svg>') 1 1, pointer;
+  }
+  ::selection { background: #FFD1F4; }
+  :focus-visible { outline: 2px solid #0000EE; outline-offset: 3px; }
+  img, video { display: block; max-width: 100%; }
+
+  /* градиент гато — фиксированный слой (работает и на iOS) */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: -1;
+    background: radial-gradient(#fff 62%, #CBFFE8 80%, #E3FFA9 90%, #FFE6FF 100%);
   }
 
-  /* Focus для клавиатуры */
-  :focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
+  /* ===== плашка: одна живая строка ===== */
+  .announce {
+    background: #41FFAA; color: #0000EE;
+    font-weight: 700; font-size: 14px; line-height: 21px;
+    text-align: center; padding: 9px var(--gutter);
   }
 
-  /* ============================================
-     INTRO — главный и единственный блок страницы.
-     Гибрид по системе кейса:
-       font-size:       30px      (h3-уровень из шкалы)
-       line-height:     36px      (между editorial-плотным 32 и читаемым 40;
-                                   ×2 = 72 = h1 hero в кейсе — кратно ритму)
-       max-width:       800px     (extension of --measure: 540 рассчитан под body 20px,
-                                   для 30px пропорционально 540×(30/20)=810, округлено до 800.
-                                   Editorial-пропорция знаков на строку сохраняется ~50-60.)
-       margin-bottom:   30px      (--space-3, пауза рубрики из шкалы)
-     ============================================ */
-  .intro {
-    /* Записка на главной — отцентрирована по вертикали, поэтому поля
-       сверху и снизу равны и осмысленны (раньше блок «висел» в углу).
-       justify-content: center с min-height на весь экран; на коротких
-       экранах (контент выше вьюпорта) центрирование не режет — см. ниже. */
-    max-width: calc(var(--max-w) + 2 * var(--gutter));
-    margin: 0 auto;
-    min-height: 100vh;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 80px var(--gutter);
-    /* Крупнее (34/42) — текст весомее, заполняет экран; ритм кратен сетке. */
-    font-size: 34px;
-    line-height: 42px;
-    letter-spacing: 0;
-    font-weight: 400;
-    color: var(--fg);
+  /* ===== меню ===== */
+  .menu {
+    text-align: center; padding: 12px var(--gutter);
+    font-size: 14px; line-height: 26px;
+    border-bottom: 1px dashed rgba(10,10,10,.2);
   }
-  /* Читаемая мера строки — текст не растягивается на весь экран. */
-  .intro > * {
-    max-width: 960px;
+  .menu a { color: var(--fg); text-decoration: none; margin: 0 10px; white-space: nowrap; }
+  .menu a:hover b { color: #0000EE; }
+  .menu .mi { display: inline-block; }
+  .menu a:hover .mi { animation: hop .4s ease; }
+
+  /* ===== интро: короткое, сразу к работе ===== */
+  .intro { padding: var(--s5) var(--gutter) var(--s3); }
+  .intro__inner { max-width: var(--measure); margin: 0 auto; }
+  .intro p { font-size: 34px; line-height: 42px; margin: 0 0 var(--s3); }
+  .intro p:last-child { margin-bottom: 0; }
+
+  /* единый стиль текстовых ссылок */
+  .intro a, .case__text a, .footer__links a {
+    color: var(--web-blue); text-decoration: underline; text-underline-offset: 3px;
+  }
+  .intro a:visited, .footer__links a:visited { color: var(--web-visited); }
+  .intro a:hover, .footer__links a:hover { color: var(--fg); }
+
+  /* ===== разделители ===== */
+  .sparkle {
+    font-size: 14px; color: #FF00FF; text-align: center;
+    padding: var(--s4) var(--gutter); letter-spacing: .1em; user-select: none;
+  }
+  .sparkle span, .footer__stars span { display: inline-block; animation: twinkle 1.8s ease-in-out infinite; }
+
+  /* ===== проект ===== */
+  .case { scroll-margin-top: var(--s3); max-width: var(--measure); margin: 0 auto; padding: 0 var(--gutter); }
+
+  /* ярлык-маркер: 14 капс на яркой заливке */
+  .case__eyebrow, .chip, .ba h3 {
+    display: inline-block;
+    font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    background: var(--hl); color: var(--eb, #000);
+  }
+  .case__eyebrow { padding: 4px 10px; margin: 0 0 var(--s2); }
+  .case__eyebrow .star { opacity: .75; }
+
+  .case h2 { font-size: 34px; line-height: 42px; font-weight: 700; letter-spacing: -.01em; margin: 0 0 var(--s1); max-width: 820px; }
+
+  /* мета-строка: роль-чип + чем занималась */
+  .case__meta { font-size: 14px; line-height: 21px; color: var(--gray); margin: 0 0 var(--s2); }
+  .chip { padding: 2px 8px; margin-right: 8px; }
+
+  .case__text { font-size: 18px; line-height: 27px; max-width: 720px; margin: 0 0 var(--s3); }
+  .case__lead { font-size: 18px; line-height: 27px; max-width: 720px; margin: 0 0 var(--s2); }
+  .case h3.part { font-size: 22px; line-height: 30px; font-weight: 600; margin: var(--s4) 0 var(--s2); }
+
+  /* ===== лента медиа: настоящие пропорции + видимая подпись ===== */
+  /* лента выходит за колонку до правого края окна — видно, что листается */
+  .strip {
+    --bleed: max(var(--gutter), calc((100vw - var(--measure)) / 2 + var(--gutter)));
+    display: flex; gap: var(--s2); align-items: flex-start;
+    overflow-x: auto; scroll-snap-type: x proximity;
+    padding: 2px var(--bleed) var(--s2) 2px;
+    margin: 0 calc(-1 * var(--bleed)) var(--s2) 0;
+    scrollbar-width: thin; scrollbar-color: rgba(10,10,10,.3) transparent;
+  }
+  .tile {
+    flex: 0 0 auto;
+    width: clamp(190px, calc(var(--tile-h) * var(--w-ar, 1)), 400px);
+    scroll-snap-align: start;
+    background: none; border: 0; padding: 0; margin: 0;
+    text-align: left; font: inherit; color: inherit;
+  }
+  .tile__media {
+    display: block; position: relative;
+    height: var(--tile-h);
+    border: 1px solid rgba(10,10,10,.14);
+    background: repeating-linear-gradient(45deg, #fff 0 9px, #F4F4F6 9px 18px);
+    overflow: hidden;
+    transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+  }
+  .tile:hover .tile__media { border-color: var(--fg); transform: translateY(-2px); }
+  .tile__media img, .tile__media video { width: 100%; height: 100%; object-fit: contain; }
+  .tile--video .tile__media::after {
+    content: '▶'; position: absolute; right: 8px; bottom: 8px;
+    font-size: 14px; line-height: 1; color: #fff;
+    background: rgba(10,10,10,.7); padding: 4px 7px;
+  }
+  .tile--video.playing .tile__media::after { content: '●'; color: #FF0000; }
+  .tile__cap {
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    font-size: 14px; line-height: 21px; color: var(--fg);
+    margin-top: 8px;
+  }
+  .tile__cap b { color: var(--dot); }
+
+  /* ===== четыре проблемы, с иллюстрациями ===== */
+  details.problems { margin: 0 0 var(--s3); }
+  details.problems summary {
+    font-size: 14px; color: #008000; list-style: none; display: inline-block;
+  }
+  details.problems summary::-webkit-details-marker { display: none; }
+  details.problems summary::before { content: '▸ '; }
+  details[open].problems summary::before { content: '▾ '; }
+  details.problems summary:hover { color: var(--fg); }
+  .problems__grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s2);
+    margin-top: var(--s2);
+  }
+  .problems__grid figure { margin: 0; }
+  .problems__grid img { width: 100%; aspect-ratio: 1; object-fit: contain; background: #fff; border: 1px solid rgba(10,10,10,.14); }
+  .problems__grid figcaption { font-size: 14px; line-height: 21px; margin-top: 8px; }
+
+  /* ===== до / после ===== */
+  .ba { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); font-size: 18px; line-height: 27px; }
+  .ba h3 { padding: 2px 8px; margin: 0 0 var(--s1); }
+  .ba__before h3 { background: #C0C0C0; color: #000; }
+  .ba ul { margin: 0; padding: 0; list-style: none; }
+  .ba li { padding: 6px 0; border-top: 1px dashed rgba(10,10,10,.15); }
+  .ba__before li { color: var(--muted); }
+
+  .new-badge {
+    display: inline-block; vertical-align: top;
+    background: #FFFF00; color: #000;
+    font-size: 14px; font-weight: 700; letter-spacing: .06em;
+    padding: 2px 8px; margin-left: 8px; transform: rotate(-4deg);
+    animation: hardblink 1s steps(2, start) infinite;
   }
 
-  /* Между параграфами 30px = --space-3 = пауза рубрики.
-     Это структурный отступ из шкалы, не «пустая строка». */
-  .intro p {
-    margin: 0 0 var(--space-3);
+  /* ===== футер ===== */
+  .footer { margin-top: var(--s5); padding: var(--s5) var(--gutter) var(--s4); text-align: center; }
+  .footer__creature { display: inline-block; margin-bottom: var(--s2); }
+  .footer__bye { font-size: 34px; line-height: 42px; margin: 0 0 var(--s2); }
+  .footer__stars { color: #FF00FF; font-size: 14px; margin: 0 0 var(--s2); user-select: none; }
+  .footer__links { font-size: 14px; line-height: 26px; font-weight: 700; margin: 0 0 var(--s3); }
+  .footer__links .sep { color: #FF00FF; }
+  .footer__up { margin: 0 0 var(--s3); }
+  .footer__up a { color: #FF00FF; font-weight: 700; font-size: 14px; text-decoration: none; }
+  .footer__up a:hover { color: var(--fg); }
+  .badge88 {
+    display: inline-block; width: 88px; height: 31px; margin: 0 4px;
+    border: 1px solid var(--fg); background: #fff;
+    font-size: 8px; line-height: 11px; letter-spacing: .05em; text-align: center;
+    padding-top: 4px; box-shadow: 2px 2px 0 rgba(10,10,10,.8); vertical-align: middle;
   }
-  .intro p:last-child {
-    margin-bottom: 0;
+  .badge88--b { background: #E9FBF3; }
+  .badge88--c { background: #FFEBFA; }
+  .status {
+    font-size: 14px; color: var(--gray);
+    padding-top: var(--s3);
+    display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: center;
+  }
+  .status b { color: var(--fg); font-weight: 600; }
+  .status .q { color: #FF00FF; animation: softblink 1.6s steps(2, start) infinite; }
+  .footer__whisper { color: rgba(10,10,10,.05); font-size: 14px; margin-top: var(--s2); }
+
+  /* ===== кот наверх ===== */
+  .totop {
+    position: fixed; right: 18px; bottom: 18px; z-index: 40;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    background: none; border: none; padding: 6px;
+    opacity: 0; pointer-events: none; transform: translateY(8px);
+    transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+    font: 14px var(--sans); color: var(--gray);
+  }
+  .totop.on { opacity: 1; pointer-events: auto; transform: none; }
+  .totop:hover { color: var(--fg); }
+  svg.px { image-rendering: pixelated; }
+  .paw { transform-box: fill-box; transform-origin: 0% 100%; animation: wave .9s steps(1) infinite; }
+
+  /* ===== окошко win95 ===== */
+  .win-overlay {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(10,10,10,.55);
+    display: none; align-items: center; justify-content: center; padding: var(--s2);
+  }
+  .win-overlay.open { display: flex; }
+  .win {
+    background: #fff; border: 1px solid var(--fg); box-shadow: 6px 6px 0 rgba(10,10,10,.85);
+    width: min(980px, 100%); max-height: calc(100vh - 2 * var(--s2));
+    display: flex; flex-direction: column;
+  }
+  .win__bar {
+    display: flex; align-items: center; gap: var(--s1);
+    background: linear-gradient(90deg, #000080, #1084D0); color: #fff;
+    font-size: 14px; padding: 6px 8px 6px 12px; border-bottom: 1px solid var(--fg);
+  }
+  .win__title { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .win__count { opacity: .8; }
+  .win__close {
+    background: #C0C0C0; color: #000; border: 1px solid var(--fg);
+    font: 14px var(--sans); line-height: 1; padding: 3px 8px 4px;
+  }
+  .win__close:hover { background: #FF0000; color: #fff; }
+  .win__body {
+    background: #0A0A0A; position: relative; flex: 1; min-height: 240px;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .win__body img, .win__body video { max-width: 100%; max-height: min(72vh, 760px); object-fit: contain; }
+  .win__nav {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    background: #C0C0C0; border: 1px solid var(--fg);
+    font: 18px var(--sans); line-height: 1; padding: 8px 11px 10px;
+  }
+  .win__nav:hover { background: #000080; color: #fff; }
+  .win__nav--prev { left: 10px; }
+  .win__nav--next { right: 10px; }
+  .win__caption { font-size: 14px; line-height: 21px; padding: var(--s1) 14px; border-top: 1px solid var(--fg); }
+
+  /* ===== блёстки ===== */
+  .trail { position: fixed; z-index: 90; pointer-events: none; user-select: none; animation: trailfade .7s ease-out forwards; }
+
+  @keyframes hop { 0%,100% { transform: translateY(0); } 40% { transform: translateY(-4px); } }
+  @keyframes twinkle { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
+  @keyframes hardblink { to { visibility: hidden; } }
+  @keyframes softblink { to { opacity: .3; } }
+  @keyframes wave { 0%,100% { transform: rotate(0); } 50% { transform: rotate(-16deg); } }
+  @keyframes trailfade { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-14px) scale(.4); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
   }
 
-  /* Ссылки — синий accent, без подчёркивания.
-     На hover становятся чёрными — типографически "тише". */
-  .intro a {
-    color: var(--accent);
-    text-decoration: none;
-    transition: color var(--dur-fast) var(--ease-inout);
-  }
-  .intro a:hover {
-    color: var(--fg);
-  }
-
-  /* ============================================
-     МОБИЛКА — h3 на мобиле в кейсе = 24/28.
-     Берём те же числа.
-     ============================================ */
-  @media (max-width: 600px) {
-    .intro {
-      min-height: 0;
-      justify-content: flex-start;
-      padding: var(--space-4) var(--space-2) var(--space-5);
-      font-size: 24px;
-      line-height: 28px;
-    }
-    /* Между параграфами — 20px (--space-2, body-ритм на мобиле) */
-    .intro p {
-      margin-bottom: var(--space-2);
-    }
+  @media (max-width: 700px) {
+    :root { --tile-h: 180px; }
+    .intro { padding: var(--s4) var(--gutter) var(--s2); }
+    .intro p { font-size: 26px; line-height: 33px; margin-bottom: var(--s2); }
+    .case h2, .footer__bye { font-size: 26px; line-height: 33px; }
+    .case h3.part { font-size: 20px; line-height: 27px; }
+    .ba { grid-template-columns: 1fr; gap: var(--s2); }
+    .problems__grid { grid-template-columns: repeat(2, 1fr); }
+    .menu a { margin: 0 6px; }
   }
 
-  @media (max-width: 380px) {
-    .intro {
-      font-size: 22px;
-      line-height: 26px;
-    }
+
+  /* ===== каркас samir: одна узкая колонка ===== */
+  .page { max-width: 760px; margin: 0 auto; padding: 0 var(--gutter); }
+
+  /* шапка */
+  .head { display: flex; align-items: center; gap: var(--s3); padding: var(--s5) 0 var(--s4); }
+  .avatar {
+    flex: 0 0 auto; width: 120px; height: 120px; border-radius: 50%;
+    overflow: hidden; border: 1px solid var(--fg); box-shadow: 3px 3px 0 rgba(10,10,10,.85);
+    background: radial-gradient(#fff 40%, #CBFFE8 70%, #FFE6FF 100%);
+    display: flex; align-items: center; justify-content: center;
   }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .head h1 { font-size: 34px; line-height: 42px; font-weight: 400; margin: 0; }
+  .head p { font-size: 18px; line-height: 27px; color: var(--gray); margin: 4px 0 0; }
+
+  /* секции */
+  .section { margin: 0 0 var(--s4); }
+  .section > h2 {
+    display: inline-block;
+    font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    background: #000080; color: #fff; padding: 4px 10px; margin: 0 0 var(--s3);
+  }
+
+  /* about — короткие строчки */
+  .about { list-style: none; margin: 0; padding: 0 0 0 var(--s3); font-size: 18px; line-height: 30px; }
+  .about a, .item__text a, .feat a, .footer__links a {
+    color: var(--web-blue); text-decoration: underline; text-underline-offset: 3px;
+  }
+  .about a:visited, .feat a:visited, .footer__links a:visited { color: var(--web-visited); }
+  .about a:hover, .feat a:hover, .footer__links a:hover { color: var(--fg); }
+
+  /* проект */
+  .item { padding-left: var(--s3); margin: 0 0 var(--s5); scroll-margin-top: var(--s3); }
+  .item__label {
+    display: inline-block; font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    background: var(--hl); color: var(--eb, #000); padding: 2px 8px; margin: 0 0 var(--s1);
+  }
+  .item__title { font-size: 22px; line-height: 30px; font-weight: 600; margin: 0 0 var(--s1); }
+  .item__text p, .item__caps p { font-size: 18px; line-height: 27px; margin: 0 0 var(--s2); }
+  .item__text p { color: var(--fg); }
+  .item__caps p { color: var(--muted); }
+  .item__caps { margin-top: var(--s3); }
+  .item__changed { font-size: 14px; line-height: 21px; margin: var(--s1) 0 0; }
+  .item__changed .k { color: #008000; font-weight: 700; }
+
+  /* лента превью: маленькие плитки, без подписей (подписи — текстом выше) */
+  :root { --tile-h: 170px; }
+  .strip {
+    display: flex; gap: var(--s1); align-items: flex-start;
+    overflow-x: auto; scroll-snap-type: x proximity;
+    padding: 2px 2px var(--s1); margin: 0;
+    scrollbar-width: thin; scrollbar-color: rgba(10,10,10,.3) transparent;
+  }
+  .tile {
+    position: relative;
+    width: clamp(80px, calc(var(--tile-h) * var(--w-ar, 1)), 320px);
+  }
+  .tile__media { border-radius: 10px; }
+  .tile__media img, .tile__media video { object-fit: cover; }
+  .tile__num {
+    position: absolute; left: 6px; top: 6px;
+    font-size: 14px; font-weight: 700; line-height: 1;
+    background: var(--hl); color: var(--eb, #000); padding: 3px 5px;
+  }
+
+  /* features — как у samir: серый год/ярлык, ссылка со стрелкой */
+  .feat { list-style: none; margin: 0; padding: 0 0 0 var(--s3); }
+  .feat li { margin: 0 0 var(--s3); }
+  .feat .k { display: block; font-size: 14px; color: var(--gray); }
+  .feat .t { font-size: 18px; line-height: 27px; }
+
+  .new-badge { margin-left: 8px; }
+
+  @media (max-width: 700px) {
+    :root { --tile-h: 140px; }
+    .head { flex-direction: column; align-items: flex-start; gap: var(--s2); padding-top: var(--s4); }
+    .avatar { width: 96px; height: 96px; }
+    .head h1 { font-size: 26px; line-height: 33px; }
+    .about, .item, .feat { padding-left: 0; }
+  }
+  /* =========================================================
+     СОБРАННАЯ ВЕРСИЯ: 3 кегля и одна сетка отступов
+       кегли:   22 имя/прощание · 16 текст · 14 служебное
+       отступы: 4 · 8 · 12 · 20 · 32 · 48
+     ========================================================= */
+  :root { --tile-h: 150px; }
+
+  .page { max-width: 640px; }
+
+  .head { gap: 20px; padding: 48px 0 32px; }
+  .avatar { width: 72px; height: 72px; box-shadow: 2px 2px 0 rgba(10,10,10,.85); }
+  .avatar svg { width: 46px; height: 39px; }
+  .head h1 { font-size: 22px; line-height: 28px; }
+  .head p  { font-size: 16px; line-height: 24px; margin: 2px 0 0; }
+
+  .section { margin: 0 0 32px; }
+  .section > h2 { font-size: 14px; padding: 2px 8px; margin: 0 0 20px; }
+
+  .sparkle { padding: 0; margin: 0 0 32px; font-size: 14px; line-height: 20px; }
+
+  .about { padding-left: 20px; font-size: 16px; line-height: 26px; }
+
+  .item { padding-left: 20px; margin: 0 0 48px; }
+  .item:last-child { margin-bottom: 0; }
+  .item__label { font-size: 14px; padding: 1px 6px; margin: 0 0 8px; }
+  .new-badge { font-size: 14px; padding: 1px 6px; }
+  .item__title { font-size: 16px; line-height: 24px; font-weight: 600; margin: 0 0 4px; }
+  .item__text p, .item__caps p { font-size: 16px; line-height: 24px; margin: 0 0 12px; }
+  .item__caps { margin-top: 20px; }
+  .item__caps p { margin-bottom: 8px; }
+  .strip { margin-top: 12px; gap: 8px; }
+  .tile__media { border-radius: 8px; }
+  .tile__num { font-size: 14px; left: 4px; top: 4px; padding: 2px 4px; }
+  .item__changed { margin-top: 12px; }
+
+  .feat { padding-left: 20px; }
+  .feat li { margin: 0 0 12px; }
+  .feat .t { font-size: 16px; line-height: 24px; }
+
+  .footer { margin-top: 0; padding: 48px var(--gutter) 32px; }
+  .footer__creature { margin-bottom: 12px; }
+  .footer__bye { font-size: 22px; line-height: 28px; margin: 0 0 12px; }
+  .footer__stars, .footer__links { margin: 0 0 12px; }
+  .footer__up { margin: 0 0 20px; }
+  .status { padding-top: 20px; }
+  .footer__whisper { margin-top: 12px; }
+
+  @media (max-width: 700px) {
+    :root { --tile-h: 130px; }
+    .head { flex-direction: row; align-items: center; padding: 32px 0 20px; }
+    .avatar { width: 64px; height: 64px; }
+    .head h1, .footer__bye { font-size: 22px; line-height: 28px; }
+    .about, .item, .feat { padding-left: 0; }
+  }
+  /* =========================================================
+     ТИШИНА В КОЛОНКЕ: внутри — чёрный, серый, синие ссылки и один NEW!.
+     Весь цвет и блеск — в раме (градиент, плашка, кот, футер).
+     ========================================================= */
+  .section > h2 { background: none; color: var(--fg); padding: 0; letter-spacing: .06em; }
+  .item__label {
+    background: none; color: var(--gray); padding: 0;
+    text-transform: none; letter-spacing: 0; font-weight: 400; margin: 0 0 2px;
+  }
+  .tile__num { background: rgba(10,10,10,.72); color: #fff; font-weight: 600; }
+  .item__changed { color: var(--fg); }
+  .item__changed .k { color: var(--gray); font-weight: 400; }
+  .item__changed b { font-weight: 600; }
+  .section { margin: 0 0 48px; }
 </style>
 </head>
 
-<body>
+<body id="top-of-page">
 
-  <main class="intro">
-    <p>
-      Hi! I'm a Senior Product Designer working on complex products end to end. You probably won't spend much time here, so let me help you navigate.
-    </p>
+  <div class="announce"><span id="announce-tail">😌💭 the messier the system — the better</span></div>
 
-    <p>
-      <a href="case-1.html" data-hover-shuffle>Here's one of my favorite cases</a> &mdash; connecting messy product data into one coherent network. <a href="case-2.html" data-hover-shuffle>A large-scale international one</a> &mdash; rebuilding product creation from the ground up. <a href="case-3.html" data-hover-shuffle>The most recent</a> &mdash; an app for teams to discover their strengths.
-    </p>
+  <div class="page">
 
-    <p>
-      On the side, <a href="case-4.html" data-hover-shuffle>I explore design beyond product UI</a> &mdash; physical events and virtual worlds.
-    </p>
+    <header class="head">
+      <div class="avatar" id="avatar" aria-hidden="true">
+        <svg class="px" width="78" height="66" viewBox="0 0 13 11" xmlns="http://www.w3.org/2000/svg">
+          <g fill="#0A0A0A">
+            <rect x="2" y="1" width="1" height="2"/><rect x="6" y="1" width="1" height="2"/>
+            <rect x="3" y="2" width="3" height="1"/><rect x="2" y="3" width="5" height="4"/>
+            <rect x="3" y="7" width="1" height="2"/><rect x="5" y="7" width="1" height="2"/>
+            <g class="paw"><rect x="7" y="5" width="2" height="1"/><rect x="9" y="3" width="1" height="2"/><rect x="10" y="1" width="1" height="2"/></g>
+          </g>
+          <rect x="3" y="4" width="1" height="1" fill="#fff"/><rect x="5" y="4" width="1" height="1" fill="#fff"/>
+          <rect x="2" y="5" width="1" height="1" fill="#FF00FF"/><rect x="6" y="5" width="1" height="1" fill="#FF00FF"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Polina Burushina</h1>
+        <p>Senior Product Designer near Paris</p>
+      </div>
+    </header>
 
-    <p>
-      Thanks for being here,<br>
-      Polina
+    <section class="section">
+      <h2>About</h2>
+      <ul class="about">
+        <li>lately: <a href="#websites">small websites, built by hand</a></li>
+        <li>founding designer at <a href="#strengths">Strengths</a></li>
+        <li>used to untangle product data at <a href="#connecting">Leroy Merlin</a>, across 4 countries</li>
+        <li>on the side: <a href="#events">events</a> and <a href="#posters">posters</a></li>
+        <li>the messier the system, the better</li>
+      </ul>
+    </section>
+
+
+    <section class="section">
+      <h2>Projects</h2>
+
+    <article class="item" id="websites" style="--hl:#FF00FF; --eb:#000;">
+      <p class="item__label">latest</p>
+      <h3 class="item__title">Websites, built by hand</h3>
+      <div class="item__text"><p>Small sites for art projects — mine and other people's. Each one starts from the thing itself: a house drawn in ASCII, a village you listen to, a synth. One HTML file each, no templates, no frameworks.</p><p>My involvement: concept, design, front-end. Live: <a href="https://www.serialexperimentspolina.com/">serialexperimentspolina.com</a> · <a href="https://www.baladesonore-crouysurourcq.fr/">baladesonore-crouysurourcq.fr</a></p></div>
+      <div class="item__caps"><p>Image 01: serial experiments polina — my art project, four games built from real places. The home page is the house itself, drawn in ASCII.</p><p>Image 03: Balade sonore — a sound walk through Crouy-sur-Ourcq, made for the European Heritage Days 2026. Pick a place, put your headphones on.</p><p>Image 05: A portfolio for Konstantin Troitsky, a sound designer — dressed as a synthesizer.</p></div>
+      <div class="strip">
+        <button class="tile" data-type="img" data-src="images/case-5/01-serialexperimentspolina-desktop.png" style="--w-ar:1.6" data-caption="Image 01: serial experiments polina — my art project, four games built from real places. The home page is the house itself, drawn in ASCII." aria-label="Image 01"><span class="tile__media"></span><span class="tile__num">01</span></button>
+        <button class="tile" data-type="img" data-src="images/case-5/01-serialexperimentspolina-mobile.png" style="--w-ar:0.462" data-caption="Image 02: " aria-label="Image 02"><span class="tile__media"></span><span class="tile__num">02</span></button>
+        <button class="tile" data-type="img" data-src="images/case-5/02-baladesonore-desktop.png" style="--w-ar:1.6" data-caption="Image 03: Balade sonore — a sound walk through Crouy-sur-Ourcq, made for the European Heritage Days 2026. Pick a place, put your headphones on." aria-label="Image 03"><span class="tile__media"></span><span class="tile__num">03</span></button>
+        <button class="tile" data-type="img" data-src="images/case-5/02-baladesonore-mobile.png" style="--w-ar:0.462" data-caption="Image 04: " aria-label="Image 04"><span class="tile__media"></span><span class="tile__num">04</span></button>
+        <button class="tile" data-type="img" data-src="images/case-5/03-konstantintr-desktop.png" style="--w-ar:1.6" data-caption="Image 05: A portfolio for Konstantin Troitsky, a sound designer — dressed as a synthesizer." aria-label="Image 05"><span class="tile__media"></span><span class="tile__num">05</span></button>
+        <button class="tile" data-type="img" data-src="images/case-5/03-konstantintr-mobile.png" style="--w-ar:0.462" data-caption="Image 06: " aria-label="Image 06"><span class="tile__media"></span><span class="tile__num">06</span></button>
+      </div>
+      
+    </article>
+    <article class="item" id="strengths" style="--hl:#FF00FF; --eb:#000;">
+      <p class="item__label">most recent product</p>
+      <h3 class="item__title">Strengths</h3>
+      <div class="item__text"><p>An app that shows teams how they actually work together — who coordinates, who influences whom, which patterns repeat. The surveys already produced plenty of data; people just had to make sense of it themselves. So we made the product do that.</p><p>I joined as the founding designer. My involvement: product structure, visual language, design system, interaction logic, prototyping. iOS and web.</p></div>
+      <div class="item__caps"><p>Image 01: The whole idea on one page.</p><p>Video 02: The first thing you see when you open the app.</p><p>Video 03: A short click-thru — main, teammates, yourself. The little square thing is everyone&#x27;s shape, unique per person, formed by the surveys they take.</p><p>Video 04: A walk through one of the surveys. The halfway pause is parallax circles — drag them with your cursor on web, or tilt your phone.</p><p>Video 05: The results screen. The team&#x27;s shapes drop in with physics, pile up at the bottom, and you can shake them around. Sometimes this takes longer than the survey itself :)</p><p>Video 06: The manager view. The bit I&#x27;m most attached to is the survey builder: one editable sentence instead of a form. You write the situation in your own words and tap any word to change it.</p></div>
+      <div class="strip">
+        <button class="tile" data-type="img" data-src="images/case-3/01-context.png" style="--w-ar:1.599" data-caption="Image 01: The whole idea on one page." aria-label="Image 01"><span class="tile__media"></span><span class="tile__num">01</span></button>
+        <button class="tile tile--video" data-type="video" data-src="images/case-3/03-screen-01.MP4" style="--w-ar:0.475" data-caption="Video 02: The first thing you see when you open the app." aria-label="Video 02"><span class="tile__media"></span><span class="tile__num">02</span></button>
+        <button class="tile tile--video" data-type="video" data-src="images/case-3/03-screen-02.MP4" style="--w-ar:0.475" data-caption="Video 03: A short click-thru — main, teammates, yourself. The little square thing is everyone&#x27;s shape, unique per person, formed by the surveys they take." aria-label="Video 03"><span class="tile__media"></span><span class="tile__num">03</span></button>
+        <button class="tile tile--video" data-type="video" data-src="images/case-3/03-screen-03.MP4" style="--w-ar:0.474" data-caption="Video 04: A walk through one of the surveys. The halfway pause is parallax circles — drag them with your cursor on web, or tilt your phone." aria-label="Video 04"><span class="tile__media"></span><span class="tile__num">04</span></button>
+        <button class="tile tile--video" data-type="video" data-src="images/case-3/03-screen-04.MP4" style="--w-ar:0.474" data-caption="Video 05: The results screen. The team&#x27;s shapes drop in with physics, pile up at the bottom, and you can shake them around. Sometimes this takes longer than the survey itself :)" aria-label="Video 05"><span class="tile__media"></span><span class="tile__num">05</span></button>
+        <button class="tile tile--video" data-type="video" data-src="images/case-3/03-screen-05.mp4" style="--w-ar:1.603" data-caption="Video 06: The manager view. The bit I&#x27;m most attached to is the survey builder: one editable sentence instead of a form. You write the situation in your own words and tap any word to change it." aria-label="Video 06"><span class="tile__media"></span><span class="tile__num">06</span></button>
+      </div>
+      <p class="item__changed"><span class="k">what changed:</span> <b>one shared flow</b> across roles, <b>structured insights</b> instead of raw numbers, dashboards with search and comparison, a <b>design system</b> for interfaces and reports.</p>
+    </article>
+    <article class="item" id="connecting" style="--hl:#00FFFF; --eb:#000;">
+      <p class="item__label">a complex one</p>
+      <h3 class="item__title">Connecting products at Leroy Merlin</h3>
+      <div class="item__text"><p>Behind every door, handle and lock in Leroy Merlin's catalog sits a graph of connections — analogs, replacements, bundles, services — spread across six tools, each with its own logic. The system didn't hold it together, so people did.</p><p>I was the only designer. My involvement: system constraints, interface rules, how connections are created, edited and reviewed. Also my favourite one, for the record.</p></div>
+      <div class="item__caps"><p>Image 01: Where it all lives — doors, handles, locks and everything that connects them.</p><p>Video 02: The first thing you see when you open the tool.</p><p>Video 03: A quick click-thru of resolving product issues.</p><p>Video 04: Another click-thru — auto-match suggesting products.</p><p>Image 05: The last place people see the connections: live on the Leroy Merlin site.</p></div>
+      <div class="strip">
+        <button class="tile" data-type="img" data-src="images/case-1/01-context.png" style="--w-ar:1.594" data-caption="Image 01: Where it all lives — doors, handles, locks and everything that connects them." aria-label="Image 01"><span class="tile__media"></span><span class="tile__num">01</span></button>
+        <button class="tile tile--video" data-type="video" data-src="images/case-1/03-screen-01.mov" data-alt="images/case-1/03-screen-01.mp4" style="--w-ar:1.767" data-caption="Video 02: The first thing you see when you open the tool." aria-label="Video 02"><span class="tile__media"></span><span class="tile__num">02</span></button>
+        <button class="tile tile--video" data-type="video" data-src="images/case-1/03-screen-02.mov" data-alt="images/case-1/03-screen-02.mp4" style="--w-ar:1.772" data-caption="Video 03: A quick click-thru of resolving product issues." aria-label="Video 03"><span class="tile__media"></span><span class="tile__num">03</span></button>
+        <button class="tile tile--video" data-type="video" data-src="images/case-1/03-screen-03.mov" style="--w-ar:1.765" data-caption="Video 04: Another click-thru — auto-match suggesting products." aria-label="Video 04"><span class="tile__media"></span><span class="tile__num">04</span></button>
+        <button class="tile" data-type="img" data-src="images/case-1/03-screen-04-a.png" style="--w-ar:0.551" data-caption="Image 05: The last place people see the connections: live on the Leroy Merlin site." aria-label="Image 05"><span class="tile__media"></span><span class="tile__num">05</span></button>
+        <button class="tile" data-type="img" data-src="images/case-1/03-screen-04-b.png" style="--w-ar:0.551" data-caption="Image 06: " aria-label="Image 06"><span class="tile__media"></span><span class="tile__num">06</span></button>
+        <button class="tile" data-type="img" data-src="images/case-1/03-screen-04-c.png" style="--w-ar:0.551" data-caption="Image 07: " aria-label="Image 07"><span class="tile__media"></span><span class="tile__num">07</span></button>
+      </div>
+      <p class="item__changed"><span class="k">what changed:</span> manual coordination <b>−80%</b>, <b>50K+ SKUs</b> in one place, setup from days to <b>hours</b>, delivery <b>3×</b> faster.</p>
+    </article>
+    <article class="item" id="product-creation" style="--hl:#FFFF00; --eb:#000;">
+      <p class="item__label">a large-scale international one</p>
+      <h3 class="item__title">Rebuilding product creation at Leroy Merlin</h3>
+      <div class="item__text"><p>Adding a product to the catalog is one of the core processes at Leroy Merlin. It lived across 10+ tools, worked differently in every country and ran on manual input. It looked complex — there just wasn't a system underneath yet.</p><p>Two designers, four countries. My involvement: mapping the process market by market, interfaces for suppliers and internal teams, the first system logic.</p></div>
+      <div class="item__caps"><p>Image 01: The context.</p><p>Video 02: Supplier — the first thing you see when you open the tool.</p><p>Video 03: Supplier — a quick click-thru of resolving product issues.</p><p>Video 04: Supplier — adding new products.</p><p>Video 05: Internal — the same flow from the team&#x27;s side, approving what the supplier just edited.</p><p>Image 06: Customer — the other end of the pipeline: the product as a customer sees it.</p></div>
+      <div class="strip">
+        <button class="tile" data-type="img" data-src="images/case-2/01-context.png" style="--w-ar:1.826" data-caption="Image 01: The context." aria-label="Image 01"><span class="tile__media"></span><span class="tile__num">01</span></button>
+        <button class="tile tile--video" data-type="video" data-src="images/case-2/03-screen-01-supplier.MP4" style="--w-ar:1.603" data-caption="Video 02: Supplier — the first thing you see when you open the tool." aria-label="Video 02"><span class="tile__media"></span><span class="tile__num">02</span></button>
+        <button class="tile tile--video" data-type="video" data-src="images/case-2/03-screen-02-supplier.MP4" style="--w-ar:1.603" data-caption="Video 03: Supplier — a quick click-thru of resolving product issues." aria-label="Video 03"><span class="tile__media"></span><span class="tile__num">03</span></button>
+        <button class="tile tile--video" data-type="video" data-src="images/case-2/03-screen-03-supplier.MP4" style="--w-ar:1.603" data-caption="Video 04: Supplier — adding new products." aria-label="Video 04"><span class="tile__media"></span><span class="tile__num">04</span></button>
+        <button class="tile tile--video" data-type="video" data-src="images/case-2/03-screen-04-internal.MP4" style="--w-ar:1.603" data-caption="Video 05: Internal — the same flow from the team&#x27;s side, approving what the supplier just edited." aria-label="Video 05"><span class="tile__media"></span><span class="tile__num">05</span></button>
+        <button class="tile" data-type="img" data-src="images/case-2/03-screen-05-customer-a.png" style="--w-ar:0.5" data-caption="Image 06: Customer — the other end of the pipeline: the product as a customer sees it." aria-label="Image 06"><span class="tile__media"></span><span class="tile__num">06</span></button>
+        <button class="tile" data-type="img" data-src="images/case-2/03-screen-05-customer-b.png" style="--w-ar:0.5" data-caption="Image 07: " aria-label="Image 07"><span class="tile__media"></span><span class="tile__num">07</span></button>
+        <button class="tile" data-type="img" data-src="images/case-2/03-screen-05-customer-c.png" style="--w-ar:0.5" data-caption="Image 08: " aria-label="Image 08"><span class="tile__media"></span><span class="tile__num">08</span></button>
+      </div>
+      <p class="item__changed"><span class="k">what changed:</span> <b>one shared flow</b> and <b>one workspace</b> for every country, ownership visible at a glance, <b>automated validation</b> instead of manual checks.</p>
+    </article>
+    </section>
+
+
+    <section class="section">
+      <h2>Side Projects</h2>
+
+    <article class="item" id="events" style="--hl:#FF0000; --eb:#FFFFFF;">
+      <p class="item__label">one side of the screen</p>
+      <h3 class="item__title">Experimental events</h3>
+      <div class="item__text"><p>DIY nights built with local communities in very specific places — the last one in a medieval French church. Concepts, locations, visual language, working with artists.</p></div>
+      
+      <div class="strip">
+        <button class="tile tile--video" data-type="video" data-src="images/case-4/01-context.mov" data-alt="images/case-4/01-context.mp4" style="--w-ar:1.544" data-caption="Video 01: " aria-label="Video 01"><span class="tile__media"></span><span class="tile__num">01</span></button>
+        <button class="tile" data-type="img" data-src="images/case-4/02-physical-01.jpg" style="--w-ar:0.809" data-caption="Image 02: " aria-label="Image 02"><span class="tile__media"></span><span class="tile__num">02</span></button>
+        <button class="tile" data-type="img" data-src="images/case-4/02-physical-02.JPG" style="--w-ar:1.0" data-caption="Image 03: " aria-label="Image 03"><span class="tile__media"></span><span class="tile__num">03</span></button>
+        <button class="tile" data-type="img" data-src="images/case-4/02-physical-03.jpg" style="--w-ar:1.333" data-caption="Image 04: " aria-label="Image 04"><span class="tile__media"></span><span class="tile__num">04</span></button>
+        <button class="tile" data-type="img" data-src="images/case-4/02-physical-04.JPG" style="--w-ar:0.808" data-caption="Image 05: " aria-label="Image 05"><span class="tile__media"></span><span class="tile__num">05</span></button>
+      </div>
+      
+    </article>
+    <article class="item" id="posters" style="--hl:#FF0000; --eb:#FFFFFF;">
+      <p class="item__label">in between</p>
+      <h3 class="item__title">Posters</h3>
+      <div class="item__text"><p>Visual artifacts that help people find their way in — and carry something out.</p></div>
+      
+      <div class="strip">
+        <button class="tile" data-type="img" data-src="images/case-4/04-between-01.JPG" style="--w-ar:0.799" data-caption="Image 01: " aria-label="Image 01"><span class="tile__media"></span><span class="tile__num">01</span></button>
+        <button class="tile" data-type="img" data-src="images/case-4/04-between-02.JPG" style="--w-ar:0.738" data-caption="Image 02: " aria-label="Image 02"><span class="tile__media"></span><span class="tile__num">02</span></button>
+        <button class="tile" data-type="img" data-src="images/case-4/04-between-03.png" style="--w-ar:0.817" data-caption="Image 03: " aria-label="Image 03"><span class="tile__media"></span><span class="tile__num">03</span></button>
+        <button class="tile" data-type="img" data-src="images/case-4/04-between-04.png" style="--w-ar:0.703" data-caption="Image 04: " aria-label="Image 04"><span class="tile__media"></span><span class="tile__num">04</span></button>
+        <button class="tile" data-type="img" data-src="images/case-4/04-between-05.jpg" style="--w-ar:0.801" data-caption="Image 05: " aria-label="Image 05"><span class="tile__media"></span><span class="tile__num">05</span></button>
+      </div>
+      
+    </article>
+    </section>
+
+    <!--
+      WORK EXPERIENCE — как у samir. Заполни годы/названия и раскомментируй:
+    <section class="section">
+      <h2>Work Experience</h2>
+      <ul class="feat">
+        <li><span class="k">20XX — Now</span><span class="t">Founding Product Designer at Strengths</span></li>
+        <li><span class="k">20XX — 20XX</span><span class="t">Product Designer at Leroy Merlin</span></li>
+      </ul>
+    </section>
+    -->
+
+
+    <section class="section">
+      <h2>Features</h2>
+      <!-- TODO(Polina): годы и ссылки на материалы -->
+      <ul class="feat">
+        <li><span class="k">press</span><span class="t">Our events on Resident Advisor</span></li>
+        <li><span class="k">press</span><span class="t">Our events in DJ Mag UK, print</span></li>
+      </ul>
+    </section>
+
+  </div>
+
+  <footer class="footer">
+    <p class="footer__bye">Thanks for being here,<br>Polina</p>
+    <p class="footer__stars" aria-hidden="true">･*･｡･*･｡✩｡･*･｡✧｡･*･｡✩｡･*･✧｡･*･｡･*･</p>
+    <!-- TODO(Polina): вставь настоящие адреса -->
+    <p class="footer__links" id="contact">
+      <a href="mailto:hello@burushina.xyz">✉️ EMAIL</a> <span class="sep">✧</span>
+      <a href="https://t.me/burushina">💬 TELEGRAM</a> <span class="sep">✧</span>
+      <a href="#">📄 CV</a>
     </p>
-  </main>
+    <p class="footer__up"><a href="#top-of-page">💫 BACK TO TOP ▲</a></p>
+    <p aria-hidden="true">
+      <span class="badge88">BURUSHINA<br>✩ PORTFOLIO</span><span class="badge88 badge88--b">MADE WITH<br>HTML BY HAND</span><span class="badge88 badge88--c">BEST VIEWED<br>WITH CURIOSITY</span>
+    </p>
+    <div class="status">
+      <span><b>burushina</b></span>
+      <span>made by hand, one html file</span>
+      <span>last update: 09 dec 2026 <span class="q">→ next: ???</span></span>
+    </div>
+    <p class="footer__whisper">16 html colors ☆ 4 font sizes ☆ system-ui ☆ no frameworks ☆ hi, view-source friend</p>
+  </footer>
+
+  <button class="totop" id="totop" aria-label="Back to top">
+    <svg class="px" width="36" height="30" viewBox="0 0 13 11" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g fill="#0A0A0A">
+        <rect x="2" y="1" width="1" height="2"/><rect x="6" y="1" width="1" height="2"/>
+        <rect x="3" y="2" width="3" height="1"/><rect x="2" y="3" width="5" height="4"/>
+        <rect x="3" y="7" width="1" height="2"/><rect x="5" y="7" width="1" height="2"/>
+        <g class="paw"><rect x="7" y="5" width="2" height="1"/><rect x="9" y="3" width="1" height="2"/><rect x="10" y="1" width="1" height="2"/></g>
+      </g>
+      <rect x="3" y="4" width="1" height="1" fill="#fff"/><rect x="5" y="4" width="1" height="1" fill="#fff"/>
+      <rect x="2" y="5" width="1" height="1" fill="#FF00FF"/><rect x="6" y="5" width="1" height="1" fill="#FF00FF"/>
+    </svg>
+    <span>top ▲</span>
+  </button>
+
+  <div class="win-overlay" id="win-overlay" role="dialog" aria-modal="true" aria-label="Media viewer">
+    <div class="win">
+      <div class="win__bar">
+        <span class="win__title" id="win-title">file</span>
+        <span class="win__count" id="win-count">1/1</span>
+        <button class="win__close" id="win-close" aria-label="Close">✕</button>
+      </div>
+      <div class="win__body" id="win-body">
+        <button class="win__nav win__nav--prev" id="win-prev" aria-label="Previous">‹</button>
+        <button class="win__nav win__nav--next" id="win-next" aria-label="Next">›</button>
+      </div>
+      <div class="win__caption" id="win-caption"></div>
+    </div>
+  </div>
 
 <script>
-/* === HOVER SHUFFLE EFFECT ===
-   Фиксированная длительность ~400ms независимо от длины текста.
-   За каждый тик "закрепляется" пропорциональное число символов слева. */
-(function() {
-  // Сужённый алфавит — только буквы средней ширины. Без широких (M W m w)
-      // и узких (I l i 1 j f t). Иначе во время random-фазы общая ширина текста
-      // прыгает (M в 2 раза шире i), длинные ссылки переносятся на новую строку.
-      const CHARS = 'aceonsuvxz';
-  const DURATION = 400;  // ms — общая длительность
-  const TICK_MS = 30;    // как часто меняются рандомные буквы
-  
-  function randomChar() {
-    return CHARS[Math.floor(Math.random() * CHARS.length)];
-  }
-  
-  function shuffleText(el) {
-    if (el.dataset.shuffling === '1') return;
-    const fullText = el.dataset.originalText || el.textContent;
-    if (!el.dataset.originalText) el.dataset.originalText = fullText;
-    el.dataset.shuffling = '1';
 
-    const total = fullText.length;
-    const totalTicks = Math.ceil(DURATION / TICK_MS);
-    const charsPerTick = total / totalTicks;
-    let tick = 0;
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const HOVER = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-    // Признак «перемешиваемой» позиции: обычные буквы/цифры.
-    // Пробелы, неразрывные пробелы и не-ASCII (эмодзи, →) остаются на месте.
-    const isFixedSlot = (ch) =>
-      ch === ' ' || ch === '\u00a0' || ch.charCodeAt(0) > 127;
+/* === живая плашка: дописывай реплики сюда === */
+(function () {
+  const el = document.getElementById('announce-tail');
+  const h = new Date().getHours(), d = new Date().getDay();
+  const t = h >= 5 && h < 11 ? '☕ good morning, early one'
+          : h < 17 && h >= 11 ? '🔆 good afternoon — prime scrolling hours'
+          : h < 23 && h >= 17 ? '🌆 good evening, take it slow'
+          : '🌙 up late? same';
+  const pool = [t, t,
+    '📦 4 projects + side stuff, ~5 min total',
+    '💾 no cookies, no trackers — only the gradient',
+    '★ my favourite bit is the survey builder in the strengths case',
+    '🔍 view-source is welcome — it\'s one file',
+    '😌💭 the messier the system — the better',
+    '🔧 recently added: the websites'];
+  if (d === 5) pool.push('🐟 happy friday', '🐟 happy friday');
+  if (d === 0 || d === 6) pool.push('🛋 weekend browsing, respect');
+  el.textContent = pool[Math.floor(Math.random() * pool.length)];
+})();
 
-    const interval = setInterval(() => {
-      tick++;
-      const resolved = Math.min(total, Math.floor(tick * charsPerTick));
+/* === hover shuffle на ссылках интро === */
+(function () {
+  if (REDUCED || !HOVER) return;
+  const fixed = ch => ch === ' ' || ch === ' ' || ch.charCodeAt(0) > 127;
+  document.querySelectorAll('[data-hover-shuffle]').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      if (el.dataset.busy) return;
+      const full = el.dataset.text || (el.dataset.text = el.textContent);
+      el.dataset.busy = '1';
+      const ticks = Math.ceil(400 / 30), per = full.length / ticks; let tick = 0;
+      const iv = setInterval(() => {
+        const done = Math.min(full.length, Math.floor(++tick * per));
+        const pool = [...full.slice(done)].filter(c => !fixed(c)).sort(() => Math.random() - .5);
+        let p = 0, out = '';
+        for (let i = 0; i < full.length; i++) out += i < done || fixed(full[i]) ? full[i] : pool[p++];
+        el.textContent = out;
+        if (done >= full.length) { clearInterval(iv); el.textContent = full; delete el.dataset.busy; }
+      }, 30);
+    });
+  });
+})();
 
-      // Собираем «пул» оставшихся букв (из ещё не закреплённого хвоста)
-      // и перемешиваем его — заполняем ими незакреплённые позиции.
-      // Так используются ТОЛЬКО буквы самого текста: ширина не меняется.
-      const pool = [];
-      for (let i = resolved; i < total; i++) {
-        const ch = fullText[i];
-        if (!isFixedSlot(ch)) pool.push(ch);
-      }
-      for (let i = pool.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        const t = pool[i]; pool[i] = pool[j]; pool[j] = t;
-      }
+/* === ленты: превью, видео по наведению, окошко === */
+(function () {
+  const tiles = [...document.querySelectorAll('.tile')];
+  const groups = {};
+  const items = tiles.map(tile => {
+    const it = {
+      tile, type: tile.dataset.type, src: tile.dataset.src, alt: tile.dataset.alt || null,
+      caption: tile.dataset.caption, group: tile.closest('.item').id,
+    };
+    (groups[it.group] = groups[it.group] || []).push(it);
+    return it;
+  });
 
-      let result = '';
-      let p = 0;
-      for (let i = 0; i < total; i++) {
-        const ch = fullText[i];
-        if (i < resolved) result += ch;
-        else if (isFixedSlot(ch)) result += ch;
-        else result += pool[p++];
-      }
-      el.textContent = result;
-      if (resolved >= total) {
-        clearInterval(interval);
-        el.textContent = fullText;
-        el.dataset.shuffling = '0';
-      }
-    }, TICK_MS);
-  }
-  
-  // На мобиле перебор отключён — там нет hover, тач-триггеры глючат.
-  function attachShuffle() {
-    if (window.matchMedia('(max-width: 600px)').matches) return;
-    document.querySelectorAll('[data-hover-shuffle]').forEach(el => {
-      el.addEventListener('mouseenter', () => shuffleText(el));
+  // видео: сначала H.264-копия (если есть), потом исходник
+  function fillVideo(v, it, start) {
+    [it.alt, it.src].filter(Boolean).forEach(u => {
+      const s = document.createElement('source');
+      s.src = start ? u + '#t=0.1' : u;
+      v.appendChild(s);
     });
   }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', attachShuffle);
-  } else {
-    attachShuffle();
+
+  items.forEach(it => {
+    const media = it.tile.querySelector('.tile__media');
+    it.tile.style.setProperty('--w-ar', it.tile.dataset.ar);
+    if (it.type === 'img') {
+      const img = new Image();
+      img.src = it.src; img.alt = it.caption; img.loading = 'lazy'; img.decoding = 'async';
+      media.appendChild(img);
+    } else {
+      // первый кадр как превью; на десктопе — проигрывание по наведению
+      const v = document.createElement('video');
+      v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'metadata';
+      fillVideo(v, it, true);
+      media.appendChild(v);
+      if (HOVER && !REDUCED) {
+        it.tile.addEventListener('mouseenter', () => { v.play().catch(() => {}); it.tile.classList.add('playing'); });
+        it.tile.addEventListener('mouseleave', () => { v.pause(); it.tile.classList.remove('playing'); });
+      }
+    }
+    it.tile.addEventListener('click', () => open(it));
+  });
+
+  const overlay = document.getElementById('win-overlay');
+  const body = document.getElementById('win-body');
+  const $ = id => document.getElementById(id);
+  let cur = null, lastFocus = null;
+
+  function clear() {
+    body.querySelectorAll('img, video').forEach(n => { if (n.pause) n.pause(); n.remove(); });
   }
+  function show(it) {
+    cur = it; clear();
+    const list = groups[it.group], pos = list.indexOf(it);
+    $('win-title').textContent = it.src.split('/').pop();
+    $('win-count').textContent = (pos + 1) + '/' + list.length;
+    $('win-caption').textContent = it.caption;
+    $('win-prev').style.visibility = pos > 0 ? 'visible' : 'hidden';
+    $('win-next').style.visibility = pos < list.length - 1 ? 'visible' : 'hidden';
+    let el;
+    if (it.type === 'img') { el = new Image(); el.src = it.src; el.alt = it.caption; }
+    else {
+      el = document.createElement('video');
+      el.controls = true; el.muted = true; el.loop = true; el.playsInline = true; el.autoplay = true;
+      fillVideo(el, it, false);
+    }
+    body.insertBefore(el, $('win-next'));
+  }
+  function open(it) {
+    lastFocus = document.activeElement;
+    overlay.classList.add('open'); document.body.style.overflow = 'hidden';
+    show(it); $('win-close').focus();
+  }
+  function close() {
+    overlay.classList.remove('open'); document.body.style.overflow = '';
+    clear(); cur = null; if (lastFocus) lastFocus.focus();
+  }
+  function step(d) { if (!cur) return; const l = groups[cur.group], n = l[l.indexOf(cur) + d]; if (n) show(n); }
+
+  $('win-close').onclick = close;
+  $('win-prev').onclick = () => step(-1);
+  $('win-next').onclick = () => step(1);
+  overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
+  addEventListener('keydown', e => {
+    if (!overlay.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'ArrowRight') step(1);
+  });
+})();
+
+/* === мерцание звёзд === */
+if (!REDUCED) document.querySelectorAll('.sparkle, .footer__stars').forEach(el => {
+  const chars = [...el.textContent.trim()]; el.textContent = '';
+  chars.forEach(ch => {
+    const s = document.createElement('span'); s.textContent = ch;
+    s.style.animationDelay = (Math.random() * 1.8).toFixed(2) + 's'; el.appendChild(s);
+  });
+});
+
+/* === блёстки за курсором === */
+if (!REDUCED && HOVER) (function () {
+  const C = ['#FF00FF', '#00FFFF', '#FFFF00']; let last = 0, alive = 0;
+  addEventListener('mousemove', e => {
+    const now = performance.now(); if (now - last < 90 || alive > 16) return;
+    last = now; alive++;
+    const s = document.createElement('span'); s.className = 'trail'; s.textContent = '✦';
+    s.style.cssText = `left:${e.clientX + Math.random() * 12 - 6}px;top:${e.clientY + Math.random() * 12 - 2}px;color:${C[Math.floor(Math.random() * 3)]};font-size:${8 + Math.random() * 6}px`;
+    document.body.appendChild(s); setTimeout(() => { s.remove(); alive--; }, 700);
+  }, { passive: true });
+})();
+
+/* === кот наверх: прячется у футера === */
+(function () {
+  const b = document.getElementById('totop');
+  addEventListener('scroll', () => {
+    const near = scrollY + innerHeight > document.body.scrollHeight - 500;
+    b.classList.toggle('on', scrollY > 600 && !near);
+  }, { passive: true });
+  b.onclick = () => scrollTo({ top: 0 });
+})();
+
+
+/* === аватар: images/avatar.jpg, если положишь === */
+(function () {
+  const img = new Image();
+  img.onload = () => { const a = document.getElementById('avatar'); a.textContent = ''; img.alt = 'Polina Burushina'; a.appendChild(img); };
+  img.src = 'images/avatar.jpg';
 })();
 </script>
-
 </body>
 </html>
