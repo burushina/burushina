@@ -468,13 +468,25 @@
     border-bottom: 1px solid rgba(10,10,10,.18); padding-bottom: 1px;
     transition: border-color .15s ease;
   }
+  /* медиа на мобилке как у samir: низкая лента, маленькие плитки, видная полоска прокрутки */
+  @media (max-width: 700px) {
+    :root { --tile-h: 88px; }
+    .tile { width: clamp(36px, calc(var(--tile-h) * var(--w-ar, 1)), 240px); }
+    .tile__media { border-radius: 8px; }
+    .tile__num { font-size: 10px; left: 3px; top: 3px; padding: 1px 3px; }
+    .tile--video .tile__media::after { display: none; }
+    .strip { gap: 8px; padding-bottom: 10px; scrollbar-width: thin; }
+    .strip::-webkit-scrollbar { height: 3px; }
+    .strip::-webkit-scrollbar-track { background: rgba(10,10,10,.08); border-radius: 2px; }
+    .strip::-webkit-scrollbar-thumb { background: rgba(10,10,10,.3); border-radius: 2px; }
+  }
   .about a:hover, .item__text a:hover, .item__caps a:hover, .feat a:hover { color: inherit; border-bottom-color: currentColor; }
 </style>
 </head>
 
 <body id="top-of-page">
 
-  <div class="announce"><span id="announce-tail">💾 no cookies, no trackers — only the gradient</span></div>
+  <div class="announce"><span id="announce-tail">🔆 good afternoon — prime scrolling hours</span></div>
 
   <div class="page">
 
@@ -501,7 +513,7 @@
       <h2>About</h2>
       <ul class="about">
         <li>founding designer at <a href="#strengths">Strengths</a></li>
-        <li>used to untangle product data at <a href="#connecting">Leroy Merlin</a>, across 4 countries</li>
+        <li>used to untangle product data at <a href="#connecting">Leroy Merlin</a> 🇫🇷 🇷🇺 🇵🇹 🇪🇸</li>
         <li>on the side: <a href="#games">games</a>, <a href="#events">events</a> and <a href="#posters">posters</a></li>
       </ul>
     </section>
@@ -700,12 +712,7 @@ const HOVER = matchMedia('(hover: hover) and (pointer: fine)').matches;
           : h < 17 && h >= 11 ? '🔆 good afternoon — prime scrolling hours'
           : h < 23 && h >= 17 ? '🌆 good evening, take it slow'
           : '🌙 up late? same';
-  const pool = [t, t,
-    '📦 4 projects + side stuff, ~5 min total',
-    '💾 no cookies, no trackers — only the gradient',
-    '★ my favourite bit is the survey builder in the strengths case',
-    '🔍 view-source is welcome — it\'s one file',
-    '🔧 recently added: the websites'];
+  const pool = [t];
   if (d === 5) pool.push('🐟 happy friday', '🐟 happy friday');
   if (d === 0 || d === 6) pool.push('🛋 weekend browsing, respect');
   el.textContent = pool[Math.floor(Math.random() * pool.length)];
