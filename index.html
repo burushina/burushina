@@ -458,6 +458,8 @@
   @media (max-width: 700px) {
     .about, .item, .feat { padding-left: 24px; }
   }
+  html, body { overscroll-behavior: none; }
+  html { background: #fff; }
 </style>
 </head>
 
@@ -502,15 +504,15 @@
     <article class="item" id="websites" style="--hl:#FF00FF; --eb:#000;">
       <p class="item__label">2026</p>
       <h3 class="item__title">Websites and landing pages</h3>
-      <div class="item__text"><p>Sites for artists and cultural projects, designed and coded from first sketch to launch. <a href="https://www.serialexperimentspolina.com/">serialexperimentspolina.com</a> · <a href="https://www.baladesonore-crouysurourcq.fr/">baladesonore-crouysurourcq.fr</a></p></div>
-      <div class="item__caps"><p>Image 01: serial experiments polina — the home page is the house itself.</p><p>Image 03: Balade sonore — a sound walk through a medieval village. This is the keep.</p><p>Image 05: Konstantin Troitsky — a sound designer&#x27;s portfolio you play like a synth.</p></div>
+      <div class="item__text"><p>Sites for artists and cultural projects, designed and coded from first sketch to launch.</p></div>
+      <div class="item__caps"><p>Images 01–02: serial experiments polina — artist website, <a href="https://www.serialexperimentspolina.com/">serialexperimentspolina.com</a></p><p>Images 03–04: Balade sonore — sound walk website, <a href="https://www.baladesonore-crouysurourcq.fr/">baladesonore-crouysurourcq.fr</a></p><p>Images 05–06: Sound designer's portfolio, <a href="https://www.troitskysound.com/">troitskysound.com</a></p></div>
       <div class="strip">
-        <button class="tile" data-type="img" data-src="images/case-5/01-serialexperimentspolina-desktop.png" style="--w-ar:1.6" data-caption="Image 01: serial experiments polina — the home page is the house itself." aria-label="Image 01"><span class="tile__media"></span><span class="tile__num">01</span></button>
-        <button class="tile" data-type="img" data-src="images/case-5/01-serialexperimentspolina-02-mobile.png" style="--w-ar:0.462" data-caption="Image 02: " aria-label="Image 02"><span class="tile__media"></span><span class="tile__num">02</span></button>
-        <button class="tile" data-type="img" data-src="images/case-5/02-baladesonore-donjon-desktop.png" style="--w-ar:1.6" data-caption="Image 03: Balade sonore — a sound walk through a medieval village. This is the keep." aria-label="Image 03"><span class="tile__media"></span><span class="tile__num">03</span></button>
-        <button class="tile" data-type="img" data-src="images/case-5/02-baladesonore-mobile.png" style="--w-ar:0.462" data-caption="Image 04: " aria-label="Image 04"><span class="tile__media"></span><span class="tile__num">04</span></button>
-        <button class="tile" data-type="img" data-src="images/case-5/03-konstantintr-work-desktop.png" style="--w-ar:1.6" data-caption="Image 05: Konstantin Troitsky — a sound designer&#x27;s portfolio you play like a synth." aria-label="Image 05"><span class="tile__media"></span><span class="tile__num">05</span></button>
-        <button class="tile" data-type="img" data-src="images/case-5/03-konstantintr-work-mobile.png" style="--w-ar:0.462" data-caption="Image 06: " aria-label="Image 06"><span class="tile__media"></span><span class="tile__num">06</span></button>
+        <button class="tile" data-type="img" data-src="images/case-5/01-serialexperimentspolina-desktop.png" style="--w-ar:1.6" data-caption="Images 01–02: serial experiments polina — artist website, serialexperimentspolina.com" aria-label="Images 01–02: serial experiments polina — artist website, serialexperimentspolina.com"><span class="tile__media"></span><span class="tile__num">01</span></button>
+        <button class="tile" data-type="img" data-src="images/case-5/01-serialexperimentspolina-02-mobile.png" style="--w-ar:0.462" data-caption="Images 01–02: serial experiments polina — artist website, serialexperimentspolina.com" aria-label="Images 01–02: serial experiments polina — artist website, serialexperimentspolina.com"><span class="tile__media"></span><span class="tile__num">02</span></button>
+        <button class="tile" data-type="img" data-src="images/case-5/02-baladesonore-donjon-desktop.png" style="--w-ar:1.6" data-caption="Images 03–04: Balade sonore — sound walk website, baladesonore-crouysurourcq.fr" aria-label="Images 03–04: Balade sonore — sound walk website, baladesonore-crouysurourcq.fr"><span class="tile__media"></span><span class="tile__num">03</span></button>
+        <button class="tile" data-type="img" data-src="images/case-5/02-baladesonore-mobile.png" style="--w-ar:0.462" data-caption="Images 03–04: Balade sonore — sound walk website, baladesonore-crouysurourcq.fr" aria-label="Images 03–04: Balade sonore — sound walk website, baladesonore-crouysurourcq.fr"><span class="tile__media"></span><span class="tile__num">04</span></button>
+        <button class="tile" data-type="img" data-src="images/case-5/03-konstantintr-desktop.png" style="--w-ar:1.6" data-caption="Images 05–06: Sound designer&#x27;s portfolio, troitskysound.com" aria-label="Images 05–06: Sound designer&#x27;s portfolio, troitskysound.com"><span class="tile__media"></span><span class="tile__num">05</span></button>
+        <button class="tile" data-type="img" data-src="images/case-5/03-konstantintr-monsters-mobile.png" style="--w-ar:0.462" data-caption="Images 05–06: Sound designer&#x27;s portfolio, troitskysound.com" aria-label="Images 05–06: Sound designer&#x27;s portfolio, troitskysound.com"><span class="tile__media"></span><span class="tile__num">06</span></button>
       </div>
       
     </article>
@@ -518,14 +520,13 @@
       <p class="item__label">2025</p>
       <h3 class="item__title">Strengths</h3>
       <div class="item__text"><p>An app that shows teams how they actually work together — who coordinates, who influences whom, which patterns repeat. The surveys already produced plenty of data; people just had to make sense of it themselves. So we made the product do that.</p><p>I joined as the founding designer. My involvement: product structure, visual language, design system, interaction logic, prototyping. iOS and web.</p></div>
-      <div class="item__caps"><p>Image 01: The whole idea on one page.</p><p>Video 02: The first thing you see when you open the app.</p><p>Video 03: A short click-thru — main, teammates, yourself. The little square thing is everyone&#x27;s shape, unique per person, formed by the surveys they take.</p><p>Video 04: A walk through one of the surveys. The halfway pause is parallax circles — drag them with your cursor on web, or tilt your phone.</p><p>Video 05: The results screen. The team&#x27;s shapes drop in with physics, pile up at the bottom, and you can shake them around. Sometimes this takes longer than the survey itself :)</p><p>Video 06: The manager view. The bit I&#x27;m most attached to is the survey builder: one editable sentence instead of a form. You write the situation in your own words and tap any word to change it.</p></div>
+      <div class="item__caps"><p>Video 01: The first thing you see when you open the app.</p><p>Video 02: A short click-thru — main, teammates, yourself. The little square thing is everyone's shape, unique per person, formed by the surveys they take.</p><p>Video 03: A walk through one of the surveys. The halfway pause is parallax circles — drag them with your cursor on web, or tilt your phone.</p><p>Video 04: The results screen. The team's shapes drop in with physics, pile up at the bottom, and you can shake them around. Sometimes this takes longer than the survey itself :)</p><p>Video 05: The manager view. The bit I'm most attached to is the survey builder: one editable sentence instead of a form. You write the situation in your own words and tap any word to change it.</p></div>
       <div class="strip">
-        <button class="tile" data-type="img" data-src="images/case-3/01-context.png" style="--w-ar:1.599" data-caption="Image 01: The whole idea on one page." aria-label="Image 01"><span class="tile__media"></span><span class="tile__num">01</span></button>
-        <button class="tile tile--video" data-type="video" data-src="images/case-3/03-screen-01.MP4" style="--w-ar:0.475" data-caption="Video 02: The first thing you see when you open the app." aria-label="Video 02"><span class="tile__media"></span><span class="tile__num">02</span></button>
-        <button class="tile tile--video" data-type="video" data-src="images/case-3/03-screen-02.MP4" style="--w-ar:0.475" data-caption="Video 03: A short click-thru — main, teammates, yourself. The little square thing is everyone&#x27;s shape, unique per person, formed by the surveys they take." aria-label="Video 03"><span class="tile__media"></span><span class="tile__num">03</span></button>
-        <button class="tile tile--video" data-type="video" data-src="images/case-3/03-screen-03.MP4" style="--w-ar:0.474" data-caption="Video 04: A walk through one of the surveys. The halfway pause is parallax circles — drag them with your cursor on web, or tilt your phone." aria-label="Video 04"><span class="tile__media"></span><span class="tile__num">04</span></button>
-        <button class="tile tile--video" data-type="video" data-src="images/case-3/03-screen-04.MP4" style="--w-ar:0.474" data-caption="Video 05: The results screen. The team&#x27;s shapes drop in with physics, pile up at the bottom, and you can shake them around. Sometimes this takes longer than the survey itself :)" aria-label="Video 05"><span class="tile__media"></span><span class="tile__num">05</span></button>
-        <button class="tile tile--video" data-type="video" data-src="images/case-3/03-screen-05.mp4" style="--w-ar:1.603" data-caption="Video 06: The manager view. The bit I&#x27;m most attached to is the survey builder: one editable sentence instead of a form. You write the situation in your own words and tap any word to change it." aria-label="Video 06"><span class="tile__media"></span><span class="tile__num">06</span></button>
+        <button class="tile tile--video" data-type="video" data-src="images/case-3/03-screen-01.MP4" style="--w-ar:0.475" data-caption="Video 01: The first thing you see when you open the app." aria-label="Video 01: The first thing you see when you open the app."><span class="tile__media"></span><span class="tile__num">01</span></button>
+        <button class="tile tile--video" data-type="video" data-src="images/case-3/03-screen-02.MP4" style="--w-ar:0.475" data-caption="Video 02: A short click-thru — main, teammates, yourself. The little square thing is everyone&#x27;s shape, unique per person, formed by the surveys they take." aria-label="Video 02: A short click-thru — main, teammates, yourself. The little square thing is everyone&#x27;s shape, unique per person, formed by the surveys they take."><span class="tile__media"></span><span class="tile__num">02</span></button>
+        <button class="tile tile--video" data-type="video" data-src="images/case-3/03-screen-03.MP4" style="--w-ar:0.474" data-caption="Video 03: A walk through one of the surveys. The halfway pause is parallax circles — drag them with your cursor on web, or tilt your phone." aria-label="Video 03: A walk through one of the surveys. The halfway pause is parallax circles — drag them with your cursor on web, or tilt your phone."><span class="tile__media"></span><span class="tile__num">03</span></button>
+        <button class="tile tile--video" data-type="video" data-src="images/case-3/03-screen-04.MP4" style="--w-ar:0.474" data-caption="Video 04: The results screen. The team&#x27;s shapes drop in with physics, pile up at the bottom, and you can shake them around. Sometimes this takes longer than the survey itself :)" aria-label="Video 04: The results screen. The team&#x27;s shapes drop in with physics, pile up at the bottom, and you can shake them around. Sometimes this takes longer than the survey itself :)"><span class="tile__media"></span><span class="tile__num">04</span></button>
+        <button class="tile tile--video" data-type="video" data-src="images/case-3/03-screen-05.mp4" style="--w-ar:1.603" data-caption="Video 05: The manager view. The bit I&#x27;m most attached to is the survey builder: one editable sentence instead of a form. You write the situation in your own words and tap any word to change it." aria-label="Video 05: The manager view. The bit I&#x27;m most attached to is the survey builder: one editable sentence instead of a form. You write the situation in your own words and tap any word to change it."><span class="tile__media"></span><span class="tile__num">05</span></button>
       </div>
       <p class="item__changed"><span class="k">what changed:</span> <b>one shared flow</b> across roles, <b>structured insights</b> instead of raw numbers, dashboards with search and comparison, a <b>design system</b> for interfaces and reports.</p>
     </article>
@@ -533,15 +534,14 @@
       <p class="item__label">2023</p>
       <h3 class="item__title">Connecting products at Leroy Merlin</h3>
       <div class="item__text"><p>Behind every door, handle and lock in Leroy Merlin's catalog sits a graph of connections — analogs, replacements, bundles, services — spread across six tools, each with its own logic. The system didn't hold it together, so people did.</p><p>I was the only designer. My involvement: system constraints, interface rules, how connections are created, edited and reviewed. Also my favourite one, for the record.</p></div>
-      <div class="item__caps"><p>Image 01: Where it all lives — doors, handles, locks and everything that connects them.</p><p>Video 02: The first thing you see when you open the tool.</p><p>Video 03: A quick click-thru of resolving product issues.</p><p>Video 04: Another click-thru — auto-match suggesting products.</p><p>Image 05: The last place people see the connections: live on the Leroy Merlin site.</p></div>
+      <div class="item__caps"><p>Video 01: The first thing you see when you open the tool.</p><p>Video 02: A quick click-thru of resolving product issues.</p><p>Video 03: Another click-thru — auto-match suggesting products.</p><p>Images 04–06: The last place people see the connections: live on the Leroy Merlin site.</p></div>
       <div class="strip">
-        <button class="tile" data-type="img" data-src="images/case-1/01-context.png" style="--w-ar:1.594" data-caption="Image 01: Where it all lives — doors, handles, locks and everything that connects them." aria-label="Image 01"><span class="tile__media"></span><span class="tile__num">01</span></button>
-        <button class="tile tile--video" data-type="video" data-src="images/case-1/03-screen-01.mov" data-alt="images/case-1/03-screen-01.mp4" style="--w-ar:1.767" data-caption="Video 02: The first thing you see when you open the tool." aria-label="Video 02"><span class="tile__media"></span><span class="tile__num">02</span></button>
-        <button class="tile tile--video" data-type="video" data-src="images/case-1/03-screen-02.mov" data-alt="images/case-1/03-screen-02.mp4" style="--w-ar:1.772" data-caption="Video 03: A quick click-thru of resolving product issues." aria-label="Video 03"><span class="tile__media"></span><span class="tile__num">03</span></button>
-        <button class="tile tile--video" data-type="video" data-src="images/case-1/03-screen-03.mov" style="--w-ar:1.765" data-caption="Video 04: Another click-thru — auto-match suggesting products." aria-label="Video 04"><span class="tile__media"></span><span class="tile__num">04</span></button>
-        <button class="tile" data-type="img" data-src="images/case-1/03-screen-04-a.png" style="--w-ar:0.551" data-caption="Image 05: The last place people see the connections: live on the Leroy Merlin site." aria-label="Image 05"><span class="tile__media"></span><span class="tile__num">05</span></button>
-        <button class="tile" data-type="img" data-src="images/case-1/03-screen-04-b.png" style="--w-ar:0.551" data-caption="Image 06: " aria-label="Image 06"><span class="tile__media"></span><span class="tile__num">06</span></button>
-        <button class="tile" data-type="img" data-src="images/case-1/03-screen-04-c.png" style="--w-ar:0.551" data-caption="Image 07: " aria-label="Image 07"><span class="tile__media"></span><span class="tile__num">07</span></button>
+        <button class="tile tile--video" data-type="video" data-src="images/case-1/03-screen-01.mov" data-alt="images/case-1/03-screen-01.mp4" style="--w-ar:1.767" data-caption="Video 01: The first thing you see when you open the tool." aria-label="Video 01: The first thing you see when you open the tool."><span class="tile__media"></span><span class="tile__num">01</span></button>
+        <button class="tile tile--video" data-type="video" data-src="images/case-1/03-screen-02.mov" data-alt="images/case-1/03-screen-02.mp4" style="--w-ar:1.772" data-caption="Video 02: A quick click-thru of resolving product issues." aria-label="Video 02: A quick click-thru of resolving product issues."><span class="tile__media"></span><span class="tile__num">02</span></button>
+        <button class="tile tile--video" data-type="video" data-src="images/case-1/03-screen-03.mov" style="--w-ar:1.765" data-caption="Video 03: Another click-thru — auto-match suggesting products." aria-label="Video 03: Another click-thru — auto-match suggesting products."><span class="tile__media"></span><span class="tile__num">03</span></button>
+        <button class="tile" data-type="img" data-src="images/case-1/03-screen-04-a.png" style="--w-ar:0.551" data-caption="Images 04–06: The last place people see the connections: live on the Leroy Merlin site." aria-label="Images 04–06: The last place people see the connections: live on the Leroy Merlin site."><span class="tile__media"></span><span class="tile__num">04</span></button>
+        <button class="tile" data-type="img" data-src="images/case-1/03-screen-04-b.png" style="--w-ar:0.551" data-caption="Images 04–06: The last place people see the connections: live on the Leroy Merlin site." aria-label="Images 04–06: The last place people see the connections: live on the Leroy Merlin site."><span class="tile__media"></span><span class="tile__num">05</span></button>
+        <button class="tile" data-type="img" data-src="images/case-1/03-screen-04-c.png" style="--w-ar:0.551" data-caption="Images 04–06: The last place people see the connections: live on the Leroy Merlin site." aria-label="Images 04–06: The last place people see the connections: live on the Leroy Merlin site."><span class="tile__media"></span><span class="tile__num">06</span></button>
       </div>
       <p class="item__changed"><span class="k">what changed:</span> manual coordination <b>−80%</b>, <b>50K+ SKUs</b> in one place, setup from days to <b>hours</b>, delivery <b>3×</b> faster.</p>
     </article>
@@ -549,16 +549,15 @@
       <p class="item__label">2022</p>
       <h3 class="item__title">Rebuilding product creation at Leroy Merlin</h3>
       <div class="item__text"><p>Adding a product to the catalog is one of the core processes at Leroy Merlin. It lived across 10+ tools, worked differently in every country and ran on manual input. It looked complex — there just wasn't a system underneath yet.</p><p>Two designers, four countries. My involvement: mapping the process market by market, interfaces for suppliers and internal teams, the first system logic.</p></div>
-      <div class="item__caps"><p>Image 01: The context.</p><p>Video 02: Supplier — the first thing you see when you open the tool.</p><p>Video 03: Supplier — a quick click-thru of resolving product issues.</p><p>Video 04: Supplier — adding new products.</p><p>Video 05: Internal — the same flow from the team&#x27;s side, approving what the supplier just edited.</p><p>Image 06: Customer — the other end of the pipeline: the product as a customer sees it.</p></div>
+      <div class="item__caps"><p>Video 01: Supplier — the first thing you see when you open the tool.</p><p>Video 02: Supplier — a quick click-thru of resolving product issues.</p><p>Video 03: Supplier — adding new products.</p><p>Video 04: Internal — the same flow from the team's side, approving what the supplier just edited.</p><p>Images 05–07: Customer — the other end of the pipeline: the product as a customer sees it.</p></div>
       <div class="strip">
-        <button class="tile" data-type="img" data-src="images/case-2/01-context.png" style="--w-ar:1.826" data-caption="Image 01: The context." aria-label="Image 01"><span class="tile__media"></span><span class="tile__num">01</span></button>
-        <button class="tile tile--video" data-type="video" data-src="images/case-2/03-screen-01-supplier.MP4" style="--w-ar:1.603" data-caption="Video 02: Supplier — the first thing you see when you open the tool." aria-label="Video 02"><span class="tile__media"></span><span class="tile__num">02</span></button>
-        <button class="tile tile--video" data-type="video" data-src="images/case-2/03-screen-02-supplier.MP4" style="--w-ar:1.603" data-caption="Video 03: Supplier — a quick click-thru of resolving product issues." aria-label="Video 03"><span class="tile__media"></span><span class="tile__num">03</span></button>
-        <button class="tile tile--video" data-type="video" data-src="images/case-2/03-screen-03-supplier.MP4" style="--w-ar:1.603" data-caption="Video 04: Supplier — adding new products." aria-label="Video 04"><span class="tile__media"></span><span class="tile__num">04</span></button>
-        <button class="tile tile--video" data-type="video" data-src="images/case-2/03-screen-04-internal.MP4" style="--w-ar:1.603" data-caption="Video 05: Internal — the same flow from the team&#x27;s side, approving what the supplier just edited." aria-label="Video 05"><span class="tile__media"></span><span class="tile__num">05</span></button>
-        <button class="tile" data-type="img" data-src="images/case-2/03-screen-05-customer-a.png" style="--w-ar:0.5" data-caption="Image 06: Customer — the other end of the pipeline: the product as a customer sees it." aria-label="Image 06"><span class="tile__media"></span><span class="tile__num">06</span></button>
-        <button class="tile" data-type="img" data-src="images/case-2/03-screen-05-customer-b.png" style="--w-ar:0.5" data-caption="Image 07: " aria-label="Image 07"><span class="tile__media"></span><span class="tile__num">07</span></button>
-        <button class="tile" data-type="img" data-src="images/case-2/03-screen-05-customer-c.png" style="--w-ar:0.5" data-caption="Image 08: " aria-label="Image 08"><span class="tile__media"></span><span class="tile__num">08</span></button>
+        <button class="tile tile--video" data-type="video" data-src="images/case-2/03-screen-01-supplier.MP4" style="--w-ar:1.603" data-caption="Video 01: Supplier — the first thing you see when you open the tool." aria-label="Video 01: Supplier — the first thing you see when you open the tool."><span class="tile__media"></span><span class="tile__num">01</span></button>
+        <button class="tile tile--video" data-type="video" data-src="images/case-2/03-screen-02-supplier.MP4" style="--w-ar:1.603" data-caption="Video 02: Supplier — a quick click-thru of resolving product issues." aria-label="Video 02: Supplier — a quick click-thru of resolving product issues."><span class="tile__media"></span><span class="tile__num">02</span></button>
+        <button class="tile tile--video" data-type="video" data-src="images/case-2/03-screen-03-supplier.MP4" style="--w-ar:1.603" data-caption="Video 03: Supplier — adding new products." aria-label="Video 03: Supplier — adding new products."><span class="tile__media"></span><span class="tile__num">03</span></button>
+        <button class="tile tile--video" data-type="video" data-src="images/case-2/03-screen-04-internal.MP4" style="--w-ar:1.603" data-caption="Video 04: Internal — the same flow from the team&#x27;s side, approving what the supplier just edited." aria-label="Video 04: Internal — the same flow from the team&#x27;s side, approving what the supplier just edited."><span class="tile__media"></span><span class="tile__num">04</span></button>
+        <button class="tile" data-type="img" data-src="images/case-2/03-screen-05-customer-a.png" style="--w-ar:0.5" data-caption="Images 05–07: Customer — the other end of the pipeline: the product as a customer sees it." aria-label="Images 05–07: Customer — the other end of the pipeline: the product as a customer sees it."><span class="tile__media"></span><span class="tile__num">05</span></button>
+        <button class="tile" data-type="img" data-src="images/case-2/03-screen-05-customer-b.png" style="--w-ar:0.5" data-caption="Images 05–07: Customer — the other end of the pipeline: the product as a customer sees it." aria-label="Images 05–07: Customer — the other end of the pipeline: the product as a customer sees it."><span class="tile__media"></span><span class="tile__num">06</span></button>
+        <button class="tile" data-type="img" data-src="images/case-2/03-screen-05-customer-c.png" style="--w-ar:0.5" data-caption="Images 05–07: Customer — the other end of the pipeline: the product as a customer sees it." aria-label="Images 05–07: Customer — the other end of the pipeline: the product as a customer sees it."><span class="tile__media"></span><span class="tile__num">07</span></button>
       </div>
       <p class="item__changed"><span class="k">what changed:</span> <b>one shared flow</b> and <b>one workspace</b> for every country, ownership visible at a glance, <b>automated validation</b> instead of manual checks.</p>
     </article>
@@ -571,9 +570,18 @@
     <article class="item" id="games" style="--hl:#FF0000; --eb:#FFFFFF;">
       <p class="item__label">2025 — 2026</p>
       <h3 class="item__title">Games</h3>
-      <div class="item__text"><p><a href="https://www.serialexperimentspolina.com/">serial experiments polina</a>, experiment #1: home — four real places rebuilt as games from texture scans, sound recordings and archives.</p></div>
+      <div class="item__text"><p>Games from texture scans, sound recordings and archives. <a href="https://www.serialexperimentspolina.com/">serialexperimentspolina.com</a></p></div>
       
-      
+      <div class="strip">
+        <button class="tile" data-type="img" data-src="images/case-6/games-01.png" style="--w-ar:0.714" data-caption="Images 01–08" aria-label="Images 01–08"><span class="tile__media"></span><span class="tile__num">01</span></button>
+        <button class="tile" data-type="img" data-src="images/case-6/games-02.jpg" style="--w-ar:1.249" data-caption="Images 01–08" aria-label="Images 01–08"><span class="tile__media"></span><span class="tile__num">02</span></button>
+        <button class="tile" data-type="img" data-src="images/case-6/games-03.jpg" style="--w-ar:1.25" data-caption="Images 01–08" aria-label="Images 01–08"><span class="tile__media"></span><span class="tile__num">03</span></button>
+        <button class="tile" data-type="img" data-src="images/case-6/games-04.jpg" style="--w-ar:1.25" data-caption="Images 01–08" aria-label="Images 01–08"><span class="tile__media"></span><span class="tile__num">04</span></button>
+        <button class="tile" data-type="img" data-src="images/case-6/games-05.jpg" style="--w-ar:1.25" data-caption="Images 01–08" aria-label="Images 01–08"><span class="tile__media"></span><span class="tile__num">05</span></button>
+        <button class="tile" data-type="img" data-src="images/case-6/games-06.jpg" style="--w-ar:1.25" data-caption="Images 01–08" aria-label="Images 01–08"><span class="tile__media"></span><span class="tile__num">06</span></button>
+        <button class="tile" data-type="img" data-src="images/case-6/games-07.jpg" style="--w-ar:1.25" data-caption="Images 01–08" aria-label="Images 01–08"><span class="tile__media"></span><span class="tile__num">07</span></button>
+        <button class="tile" data-type="img" data-src="images/case-6/games-08.jpg" style="--w-ar:1.4" data-caption="Images 01–08" aria-label="Images 01–08"><span class="tile__media"></span><span class="tile__num">08</span></button>
+      </div>
       
     </article>
     <article class="item" id="events" style="--hl:#FF0000; --eb:#FFFFFF;">
@@ -582,11 +590,11 @@
       <div class="item__text"><p>DIY nights built with local communities in very specific places — the last one in a medieval French church. Concepts, locations, visual language, working with artists.</p></div>
       
       <div class="strip">
-        <button class="tile tile--video" data-type="video" data-src="images/case-4/01-context.mov" data-alt="images/case-4/01-context.mp4" style="--w-ar:1.544" data-caption="Video 01: " aria-label="Video 01"><span class="tile__media"></span><span class="tile__num">01</span></button>
-        <button class="tile" data-type="img" data-src="images/case-4/02-physical-01.jpg" style="--w-ar:0.809" data-caption="Image 02: " aria-label="Image 02"><span class="tile__media"></span><span class="tile__num">02</span></button>
-        <button class="tile" data-type="img" data-src="images/case-4/02-physical-02.JPG" style="--w-ar:1.0" data-caption="Image 03: " aria-label="Image 03"><span class="tile__media"></span><span class="tile__num">03</span></button>
-        <button class="tile" data-type="img" data-src="images/case-4/02-physical-03.jpg" style="--w-ar:1.333" data-caption="Image 04: " aria-label="Image 04"><span class="tile__media"></span><span class="tile__num">04</span></button>
-        <button class="tile" data-type="img" data-src="images/case-4/02-physical-04.JPG" style="--w-ar:0.808" data-caption="Image 05: " aria-label="Image 05"><span class="tile__media"></span><span class="tile__num">05</span></button>
+        <button class="tile tile--video" data-type="video" data-src="images/case-4/01-context.mov" data-alt="images/case-4/01-context.mp4" style="--w-ar:1.544" data-caption="Videos 01–05" aria-label="Videos 01–05"><span class="tile__media"></span><span class="tile__num">01</span></button>
+        <button class="tile" data-type="img" data-src="images/case-4/02-physical-01.jpg" style="--w-ar:0.809" data-caption="Videos 01–05" aria-label="Videos 01–05"><span class="tile__media"></span><span class="tile__num">02</span></button>
+        <button class="tile" data-type="img" data-src="images/case-4/02-physical-02.JPG" style="--w-ar:1.0" data-caption="Videos 01–05" aria-label="Videos 01–05"><span class="tile__media"></span><span class="tile__num">03</span></button>
+        <button class="tile" data-type="img" data-src="images/case-4/02-physical-03.jpg" style="--w-ar:1.333" data-caption="Videos 01–05" aria-label="Videos 01–05"><span class="tile__media"></span><span class="tile__num">04</span></button>
+        <button class="tile" data-type="img" data-src="images/case-4/02-physical-04.JPG" style="--w-ar:0.808" data-caption="Videos 01–05" aria-label="Videos 01–05"><span class="tile__media"></span><span class="tile__num">05</span></button>
       </div>
       
     </article>
@@ -596,11 +604,11 @@
       <div class="item__text"><p>Visual artifacts that help people find their way in — and carry something out.</p></div>
       
       <div class="strip">
-        <button class="tile" data-type="img" data-src="images/case-4/04-between-01.JPG" style="--w-ar:0.799" data-caption="Image 01: " aria-label="Image 01"><span class="tile__media"></span><span class="tile__num">01</span></button>
-        <button class="tile" data-type="img" data-src="images/case-4/04-between-02.JPG" style="--w-ar:0.738" data-caption="Image 02: " aria-label="Image 02"><span class="tile__media"></span><span class="tile__num">02</span></button>
-        <button class="tile" data-type="img" data-src="images/case-4/04-between-03.png" style="--w-ar:0.817" data-caption="Image 03: " aria-label="Image 03"><span class="tile__media"></span><span class="tile__num">03</span></button>
-        <button class="tile" data-type="img" data-src="images/case-4/04-between-04.png" style="--w-ar:0.703" data-caption="Image 04: " aria-label="Image 04"><span class="tile__media"></span><span class="tile__num">04</span></button>
-        <button class="tile" data-type="img" data-src="images/case-4/04-between-05.jpg" style="--w-ar:0.801" data-caption="Image 05: " aria-label="Image 05"><span class="tile__media"></span><span class="tile__num">05</span></button>
+        <button class="tile" data-type="img" data-src="images/case-4/04-between-01.JPG" style="--w-ar:0.799" data-caption="Images 01–05" aria-label="Images 01–05"><span class="tile__media"></span><span class="tile__num">01</span></button>
+        <button class="tile" data-type="img" data-src="images/case-4/04-between-02.JPG" style="--w-ar:0.738" data-caption="Images 01–05" aria-label="Images 01–05"><span class="tile__media"></span><span class="tile__num">02</span></button>
+        <button class="tile" data-type="img" data-src="images/case-4/04-between-03.png" style="--w-ar:0.817" data-caption="Images 01–05" aria-label="Images 01–05"><span class="tile__media"></span><span class="tile__num">03</span></button>
+        <button class="tile" data-type="img" data-src="images/case-4/04-between-04.png" style="--w-ar:0.703" data-caption="Images 01–05" aria-label="Images 01–05"><span class="tile__media"></span><span class="tile__num">04</span></button>
+        <button class="tile" data-type="img" data-src="images/case-4/04-between-05.jpg" style="--w-ar:0.801" data-caption="Images 01–05" aria-label="Images 01–05"><span class="tile__media"></span><span class="tile__num">05</span></button>
       </div>
       
     </article>
@@ -620,34 +628,25 @@
 
     <section class="section">
       <h2>Features</h2>
-      <!-- TODO(Polina): годы и ссылки на материалы -->
       <ul class="feat">
-        <li><span class="k">press</span><span class="t">Our events on Resident Advisor</span></li>
-        <li><span class="k">press</span><span class="t">Our events in DJ Mag UK, print</span></li>
+        <li><span class="k">2023</span><span class="t"><a href="https://ra.co/features/4275" target="_blank" rel="noopener">Tbilisi, Left Bank and a Club Scene in Evolution ↗</a> — Resident Advisor</span></li>
+        <li><span class="k">2023</span><span class="t">United in Defiance — DJ Mag UK, No. 640</span></li>
+        <li><span class="k">2022</span><span class="t"><a href="https://lime.hse.ru/news/809446967.html" target="_blank" rel="noopener">Grand Prix, LIME XII International Festival of Social Advertising ↗</a></span></li>
+        <li><span class="k">2021</span><span class="t"><a href="https://www.sostav.ru/publication/adcr-awards-2021-predstavil-short-list-konkursa-50753.html" target="_blank" rel="noopener">Shortlist, Art Directors Club Russia Award ↗</a></span></li>
       </ul>
     </section>
 
   </div>
 
   <footer class="footer">
-    <p class="footer__bye">Thanks for being here,<br>Polina</p>
     <p class="footer__stars" aria-hidden="true">･*･｡･*･｡✩｡･*･｡✧｡･*･｡✩｡･*･✧｡･*･｡･*･</p>
-    <!-- TODO(Polina): вставь настоящие адреса -->
     <p class="footer__links" id="contact">
-      <a href="mailto:hello@burushina.xyz">✉️ EMAIL</a> <span class="sep">✧</span>
-      <a href="https://t.me/burushina">💬 TELEGRAM</a> <span class="sep">✧</span>
-      <a href="#">📄 CV</a>
+      <a href="mailto:polina.burushina@gmail.com">✉️ polina.burushina@gmail.com</a>
     </p>
     <p class="footer__up"><a href="#top-of-page">💫 BACK TO TOP ▲</a></p>
-    <p aria-hidden="true">
-      <span class="badge88">BURUSHINA<br>✩ PORTFOLIO</span><span class="badge88 badge88--b">MADE WITH<br>HTML BY HAND</span><span class="badge88 badge88--c">BEST VIEWED<br>WITH CURIOSITY</span>
-    </p>
     <div class="status">
-      <span><b>burushina</b></span>
-      <span>made by hand, one html file</span>
-      <span>last update: 09 dec 2026 <span class="q">→ next: ???</span></span>
+      <span>last update: dec 2026 <span class="q">→ next: ???</span></span>
     </div>
-    <p class="footer__whisper">16 html colors ☆ 4 font sizes ☆ system-ui ☆ no frameworks ☆ hi, view-source friend</p>
   </footer>
 
   <button class="totop" id="totop" aria-label="Back to top">
