@@ -460,6 +460,15 @@
   }
   html, body { overscroll-behavior: none; }
   html { background: #fff; }
+  body { background: transparent; } /* иначе белый body закрывает градиент-подложку */
+  /* ссылки как у samir: цвет текста, тонкая светлая линия снизу */
+  .about a, .item__text a, .item__caps a, .feat a,
+  .about a:visited, .item__text a:visited, .item__caps a:visited, .feat a:visited {
+    color: inherit; text-decoration: none;
+    border-bottom: 1px solid rgba(10,10,10,.18); padding-bottom: 1px;
+    transition: border-color .15s ease;
+  }
+  .about a:hover, .item__text a:hover, .item__caps a:hover, .feat a:hover { color: inherit; border-bottom-color: currentColor; }
 </style>
 </head>
 
@@ -748,7 +757,7 @@ const HOVER = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   items.forEach(it => {
     const media = it.tile.querySelector('.tile__media');
-    it.tile.style.setProperty('--w-ar', it.tile.dataset.ar);
+    if (it.tile.dataset.ar) it.tile.style.setProperty('--w-ar', it.tile.dataset.ar);
     if (it.type === 'img') {
       const img = new Image();
       img.src = it.src; img.alt = it.caption; img.loading = 'lazy'; img.decoding = 'async';
