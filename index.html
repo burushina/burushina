@@ -447,12 +447,23 @@
   .item__changed .k { color: var(--gray); font-weight: 400; }
   .item__changed b { font-weight: 600; }
   .section { margin: 0 0 48px; }
+  /* ===== как у samir: заголовок раздела = размер текста, содержимое с отступом вправо ===== */
+  .section > h2 {
+    font-size: 16px; line-height: 24px; font-weight: 400;
+    text-transform: none; letter-spacing: 0;
+    background: none; color: var(--fg); padding: 0; margin: 0 0 20px;
+  }
+  .about, .item, .feat { padding-left: 32px; }
+  .item__label { font-size: 16px; line-height: 24px; color: var(--gray); margin: 0; }
+  @media (max-width: 700px) {
+    .about, .item, .feat { padding-left: 24px; }
+  }
 </style>
 </head>
 
 <body id="top-of-page">
 
-  <div class="announce"><span id="announce-tail">😌💭 the messier the system — the better</span></div>
+  <div class="announce"><span id="announce-tail">💾 no cookies, no trackers — only the gradient</span></div>
 
   <div class="page">
 
@@ -482,7 +493,6 @@
         <li>founding designer at <a href="#strengths">Strengths</a></li>
         <li>used to untangle product data at <a href="#connecting">Leroy Merlin</a>, across 4 countries</li>
         <li>on the side: <a href="#events">events</a> and <a href="#posters">posters</a></li>
-        <li>the messier the system, the better</li>
       </ul>
     </section>
 
@@ -491,7 +501,7 @@
       <h2>Projects</h2>
 
     <article class="item" id="websites" style="--hl:#FF00FF; --eb:#000;">
-      <p class="item__label">latest</p>
+      <p class="item__label">2026</p>
       <h3 class="item__title">Websites, built by hand</h3>
       <div class="item__text"><p>Small sites for art projects — mine and other people's. Each one starts from the thing itself: a house drawn in ASCII, a village you listen to, a synth. One HTML file each, no templates, no frameworks.</p><p>My involvement: concept, design, front-end. Live: <a href="https://www.serialexperimentspolina.com/">serialexperimentspolina.com</a> · <a href="https://www.baladesonore-crouysurourcq.fr/">baladesonore-crouysurourcq.fr</a></p></div>
       <div class="item__caps"><p>Image 01: serial experiments polina — my art project, four games built from real places. The home page is the house itself, drawn in ASCII.</p><p>Image 03: Balade sonore — a sound walk through Crouy-sur-Ourcq, made for the European Heritage Days 2026. Pick a place, put your headphones on.</p><p>Image 05: A portfolio for Konstantin Troitsky, a sound designer — dressed as a synthesizer.</p></div>
@@ -506,7 +516,7 @@
       
     </article>
     <article class="item" id="strengths" style="--hl:#FF00FF; --eb:#000;">
-      <p class="item__label">most recent product</p>
+      <p class="item__label">2025</p>
       <h3 class="item__title">Strengths</h3>
       <div class="item__text"><p>An app that shows teams how they actually work together — who coordinates, who influences whom, which patterns repeat. The surveys already produced plenty of data; people just had to make sense of it themselves. So we made the product do that.</p><p>I joined as the founding designer. My involvement: product structure, visual language, design system, interaction logic, prototyping. iOS and web.</p></div>
       <div class="item__caps"><p>Image 01: The whole idea on one page.</p><p>Video 02: The first thing you see when you open the app.</p><p>Video 03: A short click-thru — main, teammates, yourself. The little square thing is everyone&#x27;s shape, unique per person, formed by the surveys they take.</p><p>Video 04: A walk through one of the surveys. The halfway pause is parallax circles — drag them with your cursor on web, or tilt your phone.</p><p>Video 05: The results screen. The team&#x27;s shapes drop in with physics, pile up at the bottom, and you can shake them around. Sometimes this takes longer than the survey itself :)</p><p>Video 06: The manager view. The bit I&#x27;m most attached to is the survey builder: one editable sentence instead of a form. You write the situation in your own words and tap any word to change it.</p></div>
@@ -521,7 +531,7 @@
       <p class="item__changed"><span class="k">what changed:</span> <b>one shared flow</b> across roles, <b>structured insights</b> instead of raw numbers, dashboards with search and comparison, a <b>design system</b> for interfaces and reports.</p>
     </article>
     <article class="item" id="connecting" style="--hl:#00FFFF; --eb:#000;">
-      <p class="item__label">a complex one</p>
+      <p class="item__label">2023</p>
       <h3 class="item__title">Connecting products at Leroy Merlin</h3>
       <div class="item__text"><p>Behind every door, handle and lock in Leroy Merlin's catalog sits a graph of connections — analogs, replacements, bundles, services — spread across six tools, each with its own logic. The system didn't hold it together, so people did.</p><p>I was the only designer. My involvement: system constraints, interface rules, how connections are created, edited and reviewed. Also my favourite one, for the record.</p></div>
       <div class="item__caps"><p>Image 01: Where it all lives — doors, handles, locks and everything that connects them.</p><p>Video 02: The first thing you see when you open the tool.</p><p>Video 03: A quick click-thru of resolving product issues.</p><p>Video 04: Another click-thru — auto-match suggesting products.</p><p>Image 05: The last place people see the connections: live on the Leroy Merlin site.</p></div>
@@ -537,7 +547,7 @@
       <p class="item__changed"><span class="k">what changed:</span> manual coordination <b>−80%</b>, <b>50K+ SKUs</b> in one place, setup from days to <b>hours</b>, delivery <b>3×</b> faster.</p>
     </article>
     <article class="item" id="product-creation" style="--hl:#FFFF00; --eb:#000;">
-      <p class="item__label">a large-scale international one</p>
+      <p class="item__label">2022</p>
       <h3 class="item__title">Rebuilding product creation at Leroy Merlin</h3>
       <div class="item__text"><p>Adding a product to the catalog is one of the core processes at Leroy Merlin. It lived across 10+ tools, worked differently in every country and ran on manual input. It looked complex — there just wasn't a system underneath yet.</p><p>Two designers, four countries. My involvement: mapping the process market by market, interfaces for suppliers and internal teams, the first system logic.</p></div>
       <div class="item__caps"><p>Image 01: The context.</p><p>Video 02: Supplier — the first thing you see when you open the tool.</p><p>Video 03: Supplier — a quick click-thru of resolving product issues.</p><p>Video 04: Supplier — adding new products.</p><p>Video 05: Internal — the same flow from the team&#x27;s side, approving what the supplier just edited.</p><p>Image 06: Customer — the other end of the pipeline: the product as a customer sees it.</p></div>
@@ -560,7 +570,7 @@
       <h2>Side Projects</h2>
 
     <article class="item" id="events" style="--hl:#FF0000; --eb:#FFFFFF;">
-      <p class="item__label">one side of the screen</p>
+      <p class="item__label">2022 — 2025</p>
       <h3 class="item__title">Experimental events</h3>
       <div class="item__text"><p>DIY nights built with local communities in very specific places — the last one in a medieval French church. Concepts, locations, visual language, working with artists.</p></div>
       
@@ -574,7 +584,7 @@
       
     </article>
     <article class="item" id="posters" style="--hl:#FF0000; --eb:#FFFFFF;">
-      <p class="item__label">in between</p>
+      <p class="item__label">2022 — 2025</p>
       <h3 class="item__title">Posters</h3>
       <div class="item__text"><p>Visual artifacts that help people find their way in — and carry something out.</p></div>
       
@@ -680,7 +690,6 @@ const HOVER = matchMedia('(hover: hover) and (pointer: fine)').matches;
     '💾 no cookies, no trackers — only the gradient',
     '★ my favourite bit is the survey builder in the strengths case',
     '🔍 view-source is welcome — it\'s one file',
-    '😌💭 the messier the system — the better',
     '🔧 recently added: the websites'];
   if (d === 5) pool.push('🐟 happy friday', '🐟 happy friday');
   if (d === 0 || d === 6) pool.push('🛋 weekend browsing, respect');
