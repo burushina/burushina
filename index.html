@@ -481,6 +481,7 @@
     .strip::-webkit-scrollbar-thumb { background: rgba(10,10,10,.3); border-radius: 2px; }
   }
   .about a:hover, .item__text a:hover, .item__caps a:hover, .feat a:hover { color: inherit; border-bottom-color: currentColor; }
+  .avatar.has-photo { border: 0; box-shadow: none; background: none; }
 </style>
 </head>
 
@@ -866,7 +867,7 @@ if (!REDUCED && HOVER) (function () {
 /* === аватар: images/avatar.jpg, если положишь === */
 (function () {
   const img = new Image();
-  img.onload = () => { const a = document.getElementById('avatar'); a.textContent = ''; img.alt = 'Polina Burushina'; a.appendChild(img); };
+  img.onload = () => { const a = document.getElementById('avatar'); a.textContent = ''; a.classList.add('has-photo'); img.alt = 'Polina Burushina'; a.appendChild(img); };
   img.src = 'images/avatar.jpg';
 })();
 </script>
